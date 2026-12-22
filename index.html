@@ -24,7 +24,7 @@
 <p class="lead">備課、出題、寫評語、回家長訊息、趕公文：二十八件可以請 AI 起個頭的事，每件都附一段提示詞。</p>
 <div class="acts"><a class="btn btn--primary" href="#tasks">看二十八件事</a><a class="btn btn--secondary" href="#builder">組一段提示詞</a></div>
 </div>
-<figure class="photo" id="room"><img fetchpriority="high" src="day.jpg" width="1920" height="1080" alt="午後的教室：陽光穿過窗戶和樹影，落在綠色半牆、木椅，以及放著筆電和書的桌上"><img class="eve" src="evening.jpg" width="1920" height="1080" alt="" aria-hidden="true"><figcaption><label for="hour"><span id="when">午後的教室</span></label><input id="hour" type="range" min="0" max="100" value="0" aria-label="調整時間：午後到傍晚"></figcaption></figure>
+<figure class="photo" id="room"><img fetchpriority="high" src="day.jpg" width="1920" height="1080" alt="午後的教室：陽光穿過窗戶和樹影，落在綠色半牆、木椅，以及放著筆電和書的桌上"><figcaption>午後的教室</figcaption></figure>
 </section>
 
 <section class="container grid contents opens" id="tasks">
@@ -51,7 +51,7 @@
 <section class="container grid swap" id="rules">
 <h2>貼上去之前，先把個資藏好</h2>
 <div class="side no" id="redact"><h3>這些字，一個都不要貼給 AI</h3><p class="said">「<mark>四年三班 12 號王小明</mark>，<mark>媽媽電話 0912…</mark>，最近數學都不及格，<mark>爸媽剛分開</mark>，幫我寫給家長的訊息。」</p><button class="btn btn--primary" type="button" id="ink" aria-pressed="true">還原</button></div>
-<div class="side yes"><h3>改成這樣，AI 一樣幫得上忙</h3><p class="said">「<mark>一位四年級學生</mark>最近數學練習常漏寫步驟，課堂上願意發問。幫我寫一則給家長的訊息，先肯定，再提<mark>一件在家可以做的事</mark>。」</p></section>
+<div class="side yes"><h3>改成這樣，AI 一樣幫得上忙</h3><p class="said" id="wh">「<mark>一位四年級學生</mark>最近數學練習常漏寫步驟，課堂上願意發問。幫我寫一則給家長的訊息，先肯定，再提<mark>一件在家可以做的事</mark>。」</p></section>
 <section class="container grid rules-s opens">
 <h2>用 AI 的六個習慣</h2>
 <ol class="rules">
@@ -77,7 +77,7 @@
 </tbody></table></div>
 </div></section>
 
-<section class="container grid close">
+<section class="container grid close" id="close">
 <figure class="photo"><img src="evening.jpg" width="1920" height="1080" loading="lazy" alt="同一間教室的傍晚，橘色的光移到牆面高處"></figure>
 <div class="copy"><h2>今天先試一件就好</h2><p>挑一件這週本來就要做的事，複製提示詞，換上自己班的內容，看看 AI 給你的初稿。</p><a class="btn btn--primary" href="#tasks">回到二十八件事</a></div>
 </section>
@@ -148,10 +148,28 @@ addEventListener('claude:export',e=>e.detail.setRows('#list',T.map(t=>({分類:S
 const red=$('redact'),ink=$('ink');red.classList.add('js');
 ink.addEventListener('click',()=>{const on=red.classList.toggle('off');ink.setAttribute('aria-pressed',!on);ink.textContent=on?'把個資塗黑':'還原'});
 red.classList.add('off');ink.setAttribute('aria-pressed','false');ink.textContent='把個資塗黑';
-const room=$('room'),hour=$('hour'),when=$('when');
-const setT=t=>{room.style.setProperty('--t',t/100);when.textContent=t<35?'午後的教室':t<70?'快放學的教室':'傍晚的教室'};
-hour.addEventListener('input',()=>setT(+hour.value));setT(+hour.value);
 draw();make();go();
+}
+</script>
+<script>
+{
+/* scroll moments, by request: headings rise by line, photographs drift, one statement lights up, the close lifts */
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still&&'IntersectionObserver' in window){
+document.documentElement.classList.add('js');
+document.querySelectorAll('main h2').forEach(h=>{h.innerHTML=h.innerHTML.split(/<br\s*\/?>/).map((l,i)=>`<span class="ln"><span style="--i:${i}">${l}</span></span>`).join('')});
+const wh=document.getElementById('wh');let n=0;
+const wrap=el=>{[...el.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();[...c.textContent].forEach(ch=>{const s=document.createElement('span');s.className='ch';s.textContent=ch;s.dataset.n=n++;f.append(s)});c.replaceWith(f)}else if(c.nodeType===1)wrap(c)})};
+wrap(wh);const chs=[...wh.querySelectorAll('.ch')];
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('main h2,#close').forEach(el=>seen.observe(el));
+const pics=[...document.querySelectorAll('.hero .photo img,.close .photo img')];let ticking=false;
+const tick=()=>{ticking=false;const vh=innerHeight;
+pics.forEach(im=>{const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const p=(r.top+r.height/2-vh/2)/vh;im.style.transform=`translate3d(0,${(p*-40).toFixed(1)}px,0) scale(1.08)`});
+const r=wh.getBoundingClientRect(),k=Math.min(1,Math.max(0,(vh*0.85-r.top)/(vh*0.5+r.height*0.5))),lit=Math.round(k*chs.length);
+chs.forEach((c,i)=>c.classList.toggle('lit',i<lit))};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(tick)}},{passive:true});addEventListener('resize',tick);tick();
+}
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
