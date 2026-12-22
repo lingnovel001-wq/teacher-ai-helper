@@ -11,6 +11,18 @@
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
+<div class="game" id="game" role="dialog" aria-modal="true" aria-labelledby="g-q" hidden>
+<div class="container g-in">
+<p class="g-top"><span class="word">空堂小幫手</span><span id="g-step">第 1 題，共 6 題</span></p>
+<div class="g-body" id="g-body">
+<p class="g-lead" id="g-lead">進網站前先玩個小遊戲：這件事，交給哪個 AI 工具最合適？</p>
+<ol class="g-track" id="g-track" aria-hidden="true"></ol>
+<h2 id="g-q"></h2>
+<div class="g-opts" id="g-opts"></div>
+<div class="g-why" id="g-why" aria-live="polite"></div>
+</div>
+</div>
+</div>
 <header class="container mast">
 <p class="meta">工具資訊整理於 2026 年 12 月</p>
 <a class="word" href="#top">空堂小幫手</a>
@@ -89,7 +101,7 @@
 <a href="https://udn.com/news/story/6885/9519363">聯合新聞網：教育部談 13 歲以下使用 AI 與 e 度</a>、
 <a href="https://technews.tw/2026/11/30/the-evidence-base-on-ai-in-k-12/">科技新報：e 度新功能與 AI 輔助學習的研究</a>、
 <a href="https://services.google.com/fh/files/emails/gemini_tw_highschool_exclusive.pdf">Google：100 多種在教育中運用 Gemini 和 NotebookLM 的方法</a>。</p>
-<p>守則為重點整理，完整規定以教育部原文為準。工具資訊整理於 2026 年 12 月，功能與資格可能更動。頁面內容與教室照片由 AI 協助製作。</p></div>
+<p>守則為重點整理，完整規定以教育部原文為準。工具資訊整理於 2026 年 12 月，功能與資格可能更動。頁面內容與教室照片由 AI 協助製作。</p><p><button class="btn btn--secondary" type="button" id="replay">再玩一次小遊戲</button></p></div>
 </footer>
 
 <script>
@@ -149,6 +161,43 @@ const red=$('redact'),ink=$('ink');red.classList.add('js');
 ink.addEventListener('click',()=>{const on=red.classList.toggle('off');ink.setAttribute('aria-pressed',!on);ink.textContent=on?'把個資塗黑':'還原'});
 red.classList.add('off');ink.setAttribute('aria-pressed','false');ink.textContent='把個資塗黑';
 draw();make();go();
+}
+</script>
+<script>
+{
+/* the gate game: which tool should this job go to? six rounds, then the page */
+const TOOLS=[['edu','因材網 e 度'],['nlm','NotebookLM'],['canva','Canva 教育版'],['chat','聊天型 AI']];
+const Q=[
+['整理一疊研習講義，還想問它「這個重點在第幾頁」','nlm','NotebookLM 只根據你上傳的資料回答，還會標出出處，最適合整理手上已經有的講義。'],
+['讓學生在課堂上自己練分數，卡住時有人給提示','edu','e 度是教育部為學生設計的教學型 AI，會用提問帶學生想，不直接給答案；13 歲以下的孩子也適合用。'],
+['做一張班親會的公告海報，要放進聯絡簿','canva','Canva 教育版有大量範本和 AI 設計工具，海報、簡報、學習單都很快；高中以下教師驗證後免費。'],
+['起草一份申請校外教學補助的公文','chat','從零開始寫文字，用 Gemini、ChatGPT 或 Claude 這類聊天型 AI 最順。記得不要自己編文號，也不要貼密件。'],
+['把教育部的 AI 注意事項 PDF 讀完，整理成三個重點','nlm','把 PDF 上傳到 NotebookLM，它會依原文整理，每個重點都能點回原文核對。'],
+['學生寫作文沒想法，想要有人一直問問題引導他','edu','e 度不會直接幫學生寫文章，而是用提問引導學生說出自己的想法，符合在校使用的建議。'],
+];
+const g=document.getElementById('game'),qEl=document.getElementById('g-q'),opts=document.getElementById('g-opts'),why=document.getElementById('g-why'),step=document.getElementById('g-step'),body=document.getElementById('g-body'),page=[document.querySelector('header.mast'),document.querySelector('main'),document.querySelector('footer')];
+let i=0,score=0;const track=document.getElementById('g-track'),lead=document.getElementById('g-lead');
+const marks=()=>{track.innerHTML=Q.map((q,n)=>`<li class="${n<i?(q.ok?'ok':'no'):n===i?'now':''}"></li>`).join('')};
+const lock=on=>{page.forEach(el=>el.inert=on);document.documentElement.classList.toggle('gated',on)};
+const show=()=>{marks();lead.hidden=false;const [q,ans]=Q[i];step.textContent=`第 ${i+1} 題，共 ${Q.length} 題`;qEl.textContent=q;why.innerHTML='';
+opts.innerHTML=TOOLS.map(([k,v])=>`<button class="g-opt" type="button" data-k="${k}">${v}</button>`).join('');
+body.classList.remove('turn');void body.offsetWidth;body.classList.add('turn');opts.querySelector('button').focus({preventScroll:true})};
+opts.addEventListener('click',e=>{const b=e.target.closest('.g-opt');if(!b||opts.dataset.done==='1')return;opts.dataset.done='1';
+const [,ans,txt]=Q[i],ok=b.dataset.k===ans;if(ok)score++;Q[i].ok=ok;i++;marks();i--;
+opts.querySelectorAll('.g-opt').forEach(o=>{o.disabled=true;if(o.dataset.k===ans)o.classList.add('right');else if(o===b)o.classList.add('wrong')});
+why.innerHTML=`<p class="g-verdict">${ok?'答對了。':'不是這個。答案是「'+TOOLS.find(t=>t[0]===ans)[1]+'」。'}</p><p>${txt}</p><button class="btn btn--primary" type="button" id="g-next">${i<Q.length-1?'下一題':'看結果'}</button>`;
+document.getElementById('g-next').focus({preventScroll:true})});
+why.addEventListener('click',e=>{if(e.target.id==='g-next'){opts.dataset.done='';i++;if(i<Q.length)show();else end()}if(e.target.id==='g-enter')enter()});
+const end=()=>{step.textContent='結果';lead.hidden=true;marks();const t=score===Q.length?'工具都選對了，你已經很會挑 AI 了。':score>=4?'大部分都選對了，網站裡的工具比較表可以補上剩下的。':'剛開始用 AI 很正常，網站裡有一張工具比較表可以慢慢看。';
+qEl.textContent=`答對 ${score} 題，共 ${Q.length} 題`;opts.innerHTML='';why.innerHTML=`<p>${t}</p><button class="btn btn--primary" type="button" id="g-enter">進入網站</button>`;
+body.classList.remove('turn');void body.offsetWidth;body.classList.add('turn');document.getElementById('g-enter').focus({preventScroll:true})};
+const enter=()=>{try{localStorage.setItem('kt-game','done')}catch{};lock(false);g.classList.add('leave');
+const done=()=>{g.hidden=true;g.classList.remove('leave');document.querySelector('.hero h1').setAttribute('tabindex','-1');document.querySelector('.hero h1').focus({preventScroll:true})};
+matchMedia('(prefers-reduced-motion: reduce)').matches?done():g.addEventListener('transitionend',done,{once:true});scrollTo(0,0)};
+const start=()=>{i=0;score=0;opts.dataset.done='';g.hidden=false;lock(true);scrollTo(0,0);show()};
+document.getElementById('replay').addEventListener('click',start);
+let seen=null;try{seen=localStorage.getItem('kt-game')}catch{}
+if(seen!=='done')start();
 }
 </script>
 <script>
