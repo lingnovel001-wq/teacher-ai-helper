@@ -3,131 +3,96 @@
 <head>
 <meta charset="utf-8">
 <title>空堂小幫手</title>
-<meta name="claude:search" content="給國小老師看的 AI 應用網站。依備課、上課、評量、期末評語、班級經營、親師溝通、行政七類，列出二十八件可以請 AI 幫忙的事，每件附可複製的提示詞。另有提示詞產生器、工具比較與使用守則。首頁是午後陽光照進老教室的畫面，配直排標題與綠牆色。也可稱為教師 AI 指南、AI 備課資源站。">
+<meta name="claude:search" content="給國小老師看的 AI 應用指南。依備課、上課、評量、期末評語、班級經營、親師溝通、行政七類，列出二十八件可以請 AI 幫忙的事，每件附可複製的提示詞；另有提示詞產生器、工具比較與使用守則。版面像一本雜誌的目錄頁，暖白紙色、粗黑線、窄體大標，配午後教室的照片。">
+<meta name="description" content="給國小老師的 AI 應用指南：二十八件可以請 AI 幫忙的事，每件附可複製的提示詞，另有提示詞產生器、工具比較與使用守則。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600&display=swap">
-<style>
-:root{color-scheme:light dark;--paper:light-dark(#f6f7f3,#17211d);--ink:light-dark(#1b2a25,#eceee4);--mute:light-dark(#53635c,#a9b8b0);--line:light-dark(#cdd5cc,#38483f);--sheet:light-dark(#fff,#20302a);--green:light-dark(#2d5547,#24463a);--sun:light-dark(#f8e2ab,#3b3522);--red:light-dark(#b8321a,#ff9b80);--serif:"Noto Serif TC","Songti TC","PMingLiU",serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.85 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
-h1,h2,h3,.name{font-family:var(--serif);font-weight:600;line-height:1.35;margin:0;text-wrap:balance}
-h2{font-size:clamp(30px,3.7vw,50px);letter-spacing:.02em}h3{font-size:21px}
-p{margin:0;max-width:36em}a{color:inherit;text-underline-offset:5px}
-.band{padding:clamp(72px,10vw,150px) max(6vw,20px)}.in{max-width:1240px;margin:auto}
-button,input,select{font:inherit;color:inherit;min-height:44px}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Noto+Sans+TC:wght@500;800&family=Noto+Serif+TC:wght@400;600&display=swap">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-
-<style>
-.hero{position:relative;color:#fff;background:#5f6361}
-.hero img,footer img{display:block;width:100%;height:clamp(420px,56.25vw,max(560px,100svh));object-fit:cover;object-position:50% 78%}
-nav{position:absolute;inset:0 0 auto;display:flex;flex-wrap:wrap;gap:0 30px;align-items:center;padding:20px max(4vw,20px);z-index:1}
-nav .name{font-size:20px;margin-right:auto}nav a{color:#fff;text-decoration:none;padding:9px 0;font-size:15px}nav a:hover{text-decoration:underline}
-h1{position:absolute;left:clamp(40px,6.2vw,120px);top:15%;writing-mode:vertical-rl;font-size:clamp(34px,4.9vw,86px);letter-spacing:.09em;line-height:1.5;color:#fff}h1 b{font-weight:inherit;text-combine-upright:all}
-.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 6vw;padding-top:clamp(56px,7vw,100px);padding-bottom:0}.lead p{font:500 clamp(20px,2.1vw,28px)/1.9 var(--serif);max-width:26em;grid-column:2}
-@media(max-width:699px){.hero{background:linear-gradient(#595c5b,#626665 60%)}nav{position:static;gap:0 18px;padding-bottom:0}nav{gap:0 14px}nav a{font-size:14px}nav .name{width:100%}h1{position:static;writing-mode:horizontal-tb;padding:26px 20px 12px;font-size:38px;letter-spacing:.04em}
-.hero img{height:auto;aspect-ratio:1/1.02;object-position:73% 50%;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}.lead p{grid-column:1/-1}}
-</style>
-<header class="hero">
-<nav aria-label="主選單"><span class="name">空堂小幫手</span><a href="#tasks">可以做的事</a><a href="#builder">提示詞產生器</a><a href="#tools">工具怎麼選</a><a href="#rules">使用守則</a></nav>
-<h1>老師現在可以<br>用 <b>AI</b> 做這些事</h1>
-<img src="day.jpg" width="1920" height="1080" alt="午後的教室：陽光穿過窗戶和樹影，落在綠色半牆、木椅，以及放著筆電和書的桌上">
+<header class="container mast">
+<p class="meta">工具資訊整理於 2026 年 12 月</p>
+<a class="word" href="#top">空堂小幫手</a>
+<nav aria-label="主選單"><ul><li><a href="#tasks">可以做的事</a></li><li><a href="#builder">提示詞產生器</a></li><li><a href="#tools">工具怎麼選</a></li><li><a href="#rules">使用守則</a></li></ul></nav>
 </header>
-<div class="band lead"><p>備課、出題、寫評語、回家長訊息、趕公文。這裡整理了二十八件可以請 AI 起個頭的事，每件都附一段提示詞，把<span style="white-space:nowrap">【 】</span>換成自己班的內容就能用。</p></div>
 
-<style>
-.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:36px 6vw;align-items:start}.work h2{grid-column:1/-1;margin-bottom:12px}
-.bar{display:grid;gap:2px;justify-items:start}
-.bar button{border:0;background:none;padding:6px 0;font:500 clamp(20px,1.9vw,25px)/1.5 var(--serif);color:var(--mute);text-align:left}.bar button:hover{color:var(--ink)}.bar button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:9px}
-#q{width:100%;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:none;padding:8px 0;margin-top:22px}#q::placeholder{color:var(--mute);opacity:1}
-details{border-top:1px solid var(--line)}#list details:last-child{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:0 20px;align-items:center;padding:22px 0}summary::-webkit-details-marker{display:none}
-summary h3{font-size:clamp(21px,1.9vw,25px)}summary span{color:var(--mute);grid-row:2;font-size:15.5px}
-summary i{grid-row:1/3;grid-column:2;width:20px;height:20px;background:linear-gradient(var(--ink) 0 0) center/20px 1.5px no-repeat,linear-gradient(var(--ink) 0 0) center/1.5px 20px no-repeat;transition:rotate .2s}summary:hover i{rotate:90deg}[open]>summary i{background-size:20px 1.5px,0 0;rotate:none}
-.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 36px;padding:2px 0 40px}
-.pr{grid-column:1/-1;background:var(--sheet);padding:clamp(20px,2.6vw,34px)}.pr p,#out{white-space:pre-line;margin-bottom:20px;max-width:none}
-.copy{border:0;background:var(--green);color:#fff;padding:8px 24px;font-weight:500}.copy:hover{background:var(--red);color:var(--paper)}
-.side{display:contents}.side div{font-size:15.5px}.side b{display:block}
-@media(max-width:760px){.work{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}#q{grid-column:1/-1;margin-top:10px}}@media(max-width:480px){.body{grid-template-columns:minmax(0,1fr)}}
-</style>
-<main>
-<section class="band" id="tasks"><div class="in work">
-<h2>從手邊那件事開始</h2>
-<div class="bar" id="tabs"><input id="q" type="search" aria-label="搜尋可以做的事" placeholder="搜尋，例如：學習單、公文、評語"></div>
+<main id="top">
+<section class="container grid hero">
+<div class="copy">
+<h1>老師現在可以<br>用 AI 做這些事</h1>
+<p class="lead">備課、出題、寫評語、回家長訊息、趕公文：二十八件可以請 AI 起個頭的事，每件都附一段提示詞。</p>
+<div class="acts"><a class="btn btn--primary" href="#tasks">看二十八件事</a><a class="btn btn--secondary" href="#builder">組一段提示詞</a></div>
+</div>
+<figure class="photo"><img src="day.jpg" width="1920" height="1080" alt="午後的教室：陽光穿過窗戶和樹影，落在綠色半牆、木椅，以及放著筆電和書的桌上"></figure>
+</section>
+
+<section class="container grid contents opens" id="tasks">
+<div class="head"><h2>從手邊那件事開始</h2><p>點開一件，把<span style="white-space:nowrap">【 】</span>換成自己班的內容，就能貼給 AI。</p></div>
+<div class="toc"><div class="tabs" id="tabs" role="group" aria-label="分類"></div>
+<label for="q">搜尋全部</label><input id="q" type="search" placeholder="例如：學習單、公文、評語"></div>
 <div id="list" aria-live="polite"></div>
-</div></section>
+</section>
 
-<style>
-.build{background:var(--green);color:#fff}.build .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 7vw;align-items:start}
-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 28px;margin-top:40px}label{display:grid;font-size:15px}.w{grid-column:1/-1}
-.build input,.build select{width:100%;background:transparent;color:#fff;border:0;border-bottom:1px solid #a9c4b5;border-radius:0;padding:6px 0;font-size:18px}.build option{color:#1b2a25;background:#fff}.build :focus-visible{outline-color:#f8e2ab}
-.sheet{background:#fbf8ee;color:#1b2a25;padding:clamp(26px,4vw,56px);box-shadow:0 30px 60px -30px #0b1c15}.sheet h3{margin-bottom:18px;font-size:24px}.sheet .copy{background:#b8321a;color:#fff}.sheet .copy:hover{background:#1b2a25}
-@media(max-width:760px){.build .in{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band build" id="builder"><div class="in">
-<div><h2>填幾格，<br>組出你的提示詞</h2><p style="margin-top:12px">AI 給得太空泛，多半是因為不知道年級、時間和學生的狀況。把這幾格填好，結果會貼近你的課堂很多。</p>
-<form id="f"><label>年級<select id="grade"><option>一年級<option>二年級<option>三年級<option selected>四年級<option>五年級<option>六年級</select></label>
+<section class="build" id="builder"><div class="container grid">
+<h2>填幾格，<br>組出你的提示詞</h2>
+<p class="note">AI 給得太空泛，多半是因為不知道年級、時間和學生的狀況。把這幾格填好，結果會貼近你的課堂很多。</p>
+<form id="f">
+<label>年級<select id="grade"><option>一年級<option>二年級<option>三年級<option selected>四年級<option>五年級<option>六年級</select></label>
 <label>領域或科目<select id="subj"><option>國語<option selected>數學<option>自然<option>社會<option>英語<option>本土語<option>藝術<option>健康與體育<option>綜合活動<option>生活<option>資訊</select></label>
 <label class="w">單元或主題<input id="unit" value="等值分數"></label>
 <label>想要什麼<select id="want"><option>一節課的教學流程<option>一張學習單<option>五題課堂提問<option>三種難度的練習題<option>一個分組活動<option>一則引起動機的小故事</select></label>
 <label>時間<select id="mins"><option>10 分鐘<option>20 分鐘<option selected>40 分鐘<option>80 分鐘</select></label>
-<label class="w">學生的狀況（不要寫姓名）<input id="need" value="多數學生會畫圖表示，但常把分子分母分開比大小"></label></form></div>
-<div class="sheet"><h3>你的提示詞</h3><p id="out"></p><button class="copy" type="button" data-copy="out">複製提示詞</button></div>
+<label class="w">學生的狀況（不要寫姓名）<input id="need" value="多數學生會畫圖表示，但常把分子分母分開比大小"></label>
+</form>
+<div class="sheet"><h3>你的提示詞</h3><p id="out"></p><button class="btn btn--primary copy" type="button" data-copy="out">複製提示詞</button></div>
 </div></section>
 
-<style>
-.tools{background:var(--sun)}.tools table{width:100%;border-collapse:collapse;margin-top:56px;text-align:left}
-.tools th,.tools td{padding:26px 4vw 26px 0;border-top:1px solid var(--ink);vertical-align:top}.tools thead th{border:0;padding-block:0 12px;font-weight:500;font-size:15px}.tools td:first-child{font:600 23px/1.5 var(--serif);width:26%}.tools td:nth-child(3){font-size:15.5px;padding-right:0;width:34%}
-@media(max-width:760px){.tools thead{display:none}.tools tr{display:block;border-top:1px solid var(--ink);padding:20px 0}.tools td{display:block;width:auto!important;border:0;padding:3px 0}.tools td[data-l]::before{content:attr(data-l);font-weight:700;margin-right:.8em}}
-</style>
-<section class="band tools" id="tools"><div class="in">
-<h2>工具怎麼選</h2><p style="margin-top:12px">先看你手上有什麼。有資料要整理就用 NotebookLM，從零開始想就用聊天型 AI，要讓學生自己操作就用 e 度。</p>
-<table><thead><tr><th>工具</th><th>最適合拿來做</th><th>用之前要知道</th></tr></thead><tbody>
+<section class="container grid swap" id="rules">
+<h2>貼上去之前，先把個資藏好</h2>
+<div class="side no"><h3>塗黑的部分，一個字都不要貼給 AI</h3><p class="said">「<mark>四年三班 12 號王小明</mark>，<mark>媽媽電話 0912…</mark>，最近數學都不及格，<mark>爸媽剛分開</mark>，幫我寫給家長的訊息。」</p></div>
+<div class="side yes"><h3>改成這樣，AI 一樣幫得上忙</h3><p class="said">「<mark>一位四年級學生</mark>最近數學練習常漏寫步驟，課堂上願意發問。幫我寫一則給家長的訊息，先肯定，再提<mark>一件在家可以做的事</mark>。」</p></div>
+<ol class="rules">
+<li><h3>內容要自己看過</h3><p>AI 會寫錯年代、算錯答案、編出不存在的書。教案和試題用之前，親自對一次課本。</p></li>
+<li><h3>用了就寫清楚</h3><p>教材或公告用到 AI，標示工具與用途，不把產出當成自己的原創。</p></li>
+<li><h3>成績和判斷留給老師</h3><p>AI 可以給回饋草稿，分數由你決定。「AI 偵測工具」的結果也只能當初步參考。</p></li>
+<li><h3>國小生用教學型 AI</h3><p>教育部表示 13 歲以下不適合直接用市面上的 AI。學生要操作時選 e 度、酷英 E-BOT 或均一，並由老師陪同。</p></li>
+<li><h3>學生資料不用個人帳號處理</h3><p>優先用教育版或學校審查過的工具，也讓家長知道會怎麼用。</p></li>
+<li><h3>留幾題不靠 AI</h3><p>跟著提示答對，不等於自己會了。練習後換個問法，讓學生獨立做一次。</p></li>
+</ol>
+</section>
+
+<section class="tools" id="tools"><div class="container grid">
+<h2>工具怎麼選</h2>
+<p class="note">先看你手上有什麼。有資料要整理就用 NotebookLM，從零開始想就用聊天型 AI，要讓學生自己操作就用 e 度。</p>
+<div class="wrap"><table><thead><tr><th>工具</th><th>最適合拿來做</th><th>用之前要知道</th></tr></thead><tbody>
 <tr><td><a href="https://adl.edu.tw/">因材網 e 度</a></td><td data-l="適合">學生提問、解題引導。它會用提問和提示帶學生想，不直接給答案。</td><td data-l="留意">教育部建置，用因材網帳號登入。今年 11 月教育科技展展示了「課程教材設計」「自建 e 度」等新功能，開放情形以平臺為準。</td></tr>
 <tr><td><a href="https://gemini.google.com/">Gemini</a></td><td data-l="適合">寫教案、出題、改寫文本。Canvas 可以邊看邊改，Gems 可以把常用指示存成自己的助手。</td><td data-l="留意">處理教學工作時，優先用學校的教育版帳號。</td></tr>
 <tr><td><a href="https://notebooklm.google.com/">NotebookLM</a></td><td data-l="適合">讀你上傳的課文、計畫或指引，再依內容回答並標出處，也能做語音摘要和心智圖。</td><td data-l="留意">上傳前確認檔案裡沒有學生個資，也確認你有權使用那份教材。</td></tr>
 <tr><td><a href="https://www.canva.com/zh_tw/education/teachers/">Canva 教育版</a></td><td data-l="適合">簡報、海報、學習單和互動小活動。</td><td data-l="留意">高中以下教師通過身分驗證後免費。</td></tr>
 <tr><td>教科書商備課 AI</td><td data-l="適合">跟著課本單元產生教案、試題和學習單，例如康軒 AI 高手、翰林雙核心 AI、南一 AI 智慧夥伴。</td><td data-l="留意">選你們學校該科採用的版本，內容才對得上。</td></tr>
 <tr><td>ChatGPT、Claude</td><td data-l="適合">長文修改、公文草稿、把想法整理成架構，也能請它寫小網頁教具。</td><td data-l="留意">商用工具，由老師自己操作；要用在校務或給學生用，先由學校評估。</td></tr>
-</tbody></table></div></section>
+</tbody></table></div>
+</div></section>
 
-<style>
-.swap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 7vw;margin:56px 0 clamp(64px,8vw,110px)}.swap p{font:500 clamp(19px,1.9vw,25px)/2 var(--serif)}.swap h3{font:500 15.5px/1.6 "Noto Sans TC",sans-serif;margin-bottom:12px;color:var(--mute)}
-.no mark{background:var(--ink);color:transparent;user-select:none}.yes mark{background:linear-gradient(transparent 62%,light-dark(#f5cf74,#7a5d1c) 0);color:inherit}
-.rl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 5vw}.rl p{margin-top:8px;font-size:15.5px;color:var(--mute)}
-@media(max-width:760px){.rl{grid-template-columns:minmax(0,1fr);gap:28px}}@media(max-width:620px){.swap{grid-template-columns:minmax(0,1fr)}}
-footer{background:#2b302f;color:#fff;font-size:14.5px}footer img{height:clamp(300px,46vw,82svh)}footer h2{font-size:clamp(26px,3vw,40px)}
-footer .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px 6vw}footer .band{padding-block:clamp(48px,6vw,80px)}footer ul{margin:0 0 18px;padding:0;list-style:none}footer li{padding:4px 0}footer p{color:#c9d2cd}
-@media(max-width:760px){footer .in{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="rules"><div class="in">
-<h2>貼上去之前，先把個資藏好</h2>
-<div class="swap"><div class="no"><h3>塗黑的部分，一個字都不要貼給 AI</h3><p>「<mark>四年三班 12 號王小明</mark>，<mark>媽媽電話 0912…</mark>，最近數學都不及格，<mark>爸媽剛分開</mark>，幫我寫給家長的訊息。」</p></div><div class="yes"><h3>改成這樣，AI 一樣幫得上忙</h3><p>「<mark>一位四年級學生</mark>最近數學練習常漏寫步驟，課堂上願意發問。幫我寫一則給家長的訊息，先肯定，再提<mark>一件在家可以做的事</mark>。」</p></div></div>
-<div class="rl">
-<div><h3>內容要自己看過</h3><p>AI 會寫錯年代、算錯答案、編出不存在的書。教案和試題用之前，親自對一次課本。</p></div>
-<div><h3>用了就寫清楚</h3><p>教材或公告用到 AI，標示工具與用途，不把產出當成自己的原創。</p></div>
-<div><h3>成績和判斷留給老師</h3><p>AI 可以給回饋草稿，分數由你決定。「AI 偵測工具」的結果也只能當初步參考。</p></div>
-<div><h3>國小生用教學型 AI</h3><p>教育部表示 13 歲以下不適合直接用市面上的 AI。學生要操作時選 e 度、酷英 E-BOT 或均一，並由老師陪同。</p></div>
-<div><h3>學生資料不用個人帳號處理</h3><p>優先用教育版或學校審查過的工具，也讓家長知道會怎麼用。</p></div>
-<div><h3>留幾題不靠 AI</h3><p>跟著提示答對，不等於自己會了。練習後換個問法，讓學生獨立做一次。</p></div>
-</div></div></section>
+<section class="container grid close">
+<figure class="photo"><img src="evening.jpg" width="1920" height="1080" loading="lazy" alt="同一間教室的傍晚，橘色的光移到牆面高處"></figure>
+<div class="copy"><h2>今天先試一件就好</h2><p>挑一件這週本來就要做的事，複製提示詞，換上自己班的內容，看看 AI 給你的初稿。</p><a class="btn btn--primary" href="#tasks">回到二十八件事</a></div>
+</section>
 </main>
-<footer><img src="evening.jpg" width="1920" height="1080" alt="同一間教室的傍晚，橘色的光移到牆面高處"><div class="band"><div class="in"><h2>今天先試一件就好</h2><div><ul>
-<li><a href="https://eliteracy.edu.tw/Upload/pdfs/附件1-中小學使用生成式人工智慧注意事項2.1_教師_行政人員及家長版_F1150211-.pdf">教育部《中小學使用「生成式人工智慧」注意事項 2.1》教師、行政人員及家長版（115 年 2 月）</a></li>
-<li><a href="https://udn.com/news/story/6885/9519363">聯合新聞網：教育部談 13 歲以下使用 AI 與 e 度</a></li>
-<li><a href="https://technews.tw/2026/11/30/the-evidence-base-on-ai-in-k-12/">科技新報：e 度新功能與 AI 輔助學習的研究</a></li>
-<li><a href="https://services.google.com/fh/files/emails/gemini_tw_highschool_exclusive.pdf">Google：100 多種在教育中運用 Gemini 和 NotebookLM 的方法</a></li></ul>
-<p>守則為重點整理，完整規定以教育部原文為準。工具資訊整理於 2026 年 12 月，功能與資格可能更動。頁面內容與插圖由 AI 協助製作。</p></div></div></div></footer>
+
+<footer class="container grid">
+<p class="word">空堂小幫手</p>
+<div class="colo"><p>資料來源：<a href="https://eliteracy.edu.tw/Upload/pdfs/附件1-中小學使用生成式人工智慧注意事項2.1_教師_行政人員及家長版_F1150211-.pdf">教育部《中小學使用「生成式人工智慧」注意事項 2.1》教師、行政人員及家長版（115 年 2 月）</a>、
+<a href="https://udn.com/news/story/6885/9519363">聯合新聞網：教育部談 13 歲以下使用 AI 與 e 度</a>、
+<a href="https://technews.tw/2026/11/30/the-evidence-base-on-ai-in-k-12/">科技新報：e 度新功能與 AI 輔助學習的研究</a>、
+<a href="https://services.google.com/fh/files/emails/gemini_tw_highschool_exclusive.pdf">Google：100 多種在教育中運用 Gemini 和 NotebookLM 的方法</a>。</p>
+<p>守則為重點整理，完整規定以教育部原文為準。工具資訊整理於 2026 年 12 月，功能與資格可能更動。頁面內容與教室照片由 AI 協助製作。</p></div>
+</footer>
 
 <script>
 {
 const S={prep:'備課',teach:'上課互動',assess:'評量與回饋',remark:'期末評語',class:'班級經營',parent:'親師溝通',admin:'行政與公文'};
-// [分類， 標題， 會得到什麼， 提示詞， 適合工具， 要檢查的事]
 const T=[
 ['prep','寫出一節課的教案初稿','四十分鐘的流程、提問和評量方式','你是國小【四年級】【自然】老師。請為【水的三態】設計一節 40 分鐘的課，分成引起動機、發展活動、總結三段。\n每段寫出：時間、老師說什麼、學生做什麼、怎麼知道學生學會了。\n器材限一般教室找得到的東西。','Gemini、教科書商備課 AI','核心素養和學習表現代碼要對照課綱，AI 常寫錯。'],
 ['prep','同一篇文章改成三種難度','程度不同的學生讀同一個主題','請把下面的課文改寫成三個版本，給【三年級】學生讀：\n基礎版：短句、常用字，約 150 字。\n標準版：約 250 字。\n挑戰版：約 350 字，加入兩個進階詞語並解釋。\n三個版本的重點要一致。\n課文：【貼上你有權使用的文章】','Gemini、Claude','數一下字數，也看改寫後有沒有漏掉重點或改錯事實。'],
@@ -159,11 +124,11 @@ const T=[
 ['admin','解決試算表的問題','用說的就能得到公式','我用 Google 試算表。A 欄是班級，B 欄是報名項目，C 欄是人數。\n我想知道每個班級的總人數，請給我公式，說明要貼在哪一格，並解釋每個部分的意思。','Gemini、ChatGPT','先用兩三列小資料試算，對了再套用全部。']
 ];
 const $=i=>document.getElementById(i),q=$('q'),list=$('list');let cur='prep';
-const row=(t,i,o)=>`<details${o?' open':''}><summary><h3>${t[1]}</h3><span>${t[2]}</span><i></i></summary><div class="body"><div class="pr"><p id="p${i}">${t[3]}</p><button class="copy" type="button" data-copy="p${i}">複製提示詞</button></div><div class="side"><div><b>可以用</b>${t[4]}</div><div><b>用之前檢查</b>${t[5]}</div></div></div></details>`;
-$('tabs').insertAdjacentHTML('afterbegin',Object.entries(S).map(([k,v])=>`<button type="button" data-k="${k}">${v}</button>`).join(''));
+const row=(t,i,o)=>`<details${o?' open':''}><summary><h3>${t[1]}</h3><span class="std">${t[2]}</span><i aria-hidden="true"></i></summary><div class="body"><div class="well"><p id="p${i}">${t[3]}</p><button class="btn btn--primary copy" type="button" data-copy="p${i}">複製提示詞</button></div><dl class="facts"><dt>可以用</dt><dd>${t[4]}</dd><dt>用之前檢查</dt><dd>${t[5]}</dd></dl></div></details>`;
+$('tabs').innerHTML=Object.entries(S).map(([k,v])=>`<button class="tab" type="button" data-k="${k}">${v}</button>`).join('');
 const draw=()=>{const s=q.value.trim().toLowerCase(),r=T.map((t,i)=>[t,i]).filter(([t])=>s?(S[t[0]]+t.slice(1).join('')).toLowerCase().includes(s):t[0]===cur);
-list.innerHTML=r.map(([t,i],n)=>row(t,i,n===0)).join('')||'<p style="padding:24px 0">沒有找到。換個短一點的詞，或清空搜尋看全部分類。</p>';
-document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',!s&&b.dataset.k===cur))};
+list.innerHTML=r.map(([t,i],n)=>row(t,i,n===0)).join('')||'<p class="empty">沒有找到。換個短一點的詞，或清空搜尋看全部分類。</p>';
+document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',!s&&b.dataset.k===cur))};
 $('tabs').addEventListener('click',e=>{const k=e.target.dataset.k;if(k){cur=k;q.value='';draw()}});
 q.addEventListener('input',draw);
 const go=()=>{const k=location.hash.slice(1);if(S[k]){cur=k;q.value='';draw();$('tasks').scrollIntoView()}};
