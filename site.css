@@ -167,3 +167,33 @@ footer .word { grid-column: 1 / 4; font: var(--display-weight) var(--text-xl)/1.
 footer .colo { grid-column: 4 / 13; max-width: 72ch; }
 footer .colo p + p { margin-top: var(--space-md); color: var(--color-muted); }
 @media (max-width: 60rem) { footer .word, footer .colo { grid-column: 1 / -1; } footer .colo { margin-top: var(--space-md); } }
+
+/* interaction and motion: each effect answers an action */
+/* the hero clock: dragging the slider moves the light from afternoon to evening */
+.hero .eve { opacity: var(--t, 0); transition: opacity var(--dur-micro) linear; }
+.hero figcaption { display: flex; align-items: center; gap: var(--space-sm); right: var(--space-md); padding: var(--space-xs) var(--space-sm); background: color-mix(in oklab, var(--color-paper) 82%, transparent); }
+.hero figcaption label { white-space: nowrap; min-width: 7.5em; }
+#hour { flex: 1; max-width: 240px; min-height: 44px; accent-color: var(--color-ink); cursor: ew-resize; }
+#hour:active { cursor: grabbing; }
+/* a prompt opening slides into place */
+details[open] .body { animation: rise var(--dur-long) var(--ease-out); }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* fill-in words inside a prompt */
+.fill { background: var(--color-paper-3); box-shadow: inset 0 -2px 0 var(--color-rule-2); padding-inline: var(--space-2xs); cursor: text; transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+.fill:hover { box-shadow: inset 0 -2px 0 var(--color-ink); }
+.fill:focus { outline: 2px solid var(--color-focus); outline-offset: 1px; background: var(--color-paper); }
+/* builder: the word you just changed flashes */
+#out .v { font-weight: 600; color: var(--color-ink); }
+#out .flash { animation: flash 900ms var(--ease-out); }
+@keyframes flash { from { background-color: color-mix(in oklab, var(--color-accent) 30%, transparent); } to { background-color: transparent; } }
+/* redaction: bars sweep across the personal data */
+#ink { margin-top: var(--space-xl); }
+.no:not(.js) #ink { display: none; }
+.no.js mark { background-color: transparent; --bar: var(--color-ink); background-image: linear-gradient(var(--bar), var(--bar)); background-repeat: no-repeat; background-position: left center; background-size: 100% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; color: transparent; user-select: auto; transition: background-size var(--dur-long) var(--ease-out), color var(--dur-short) var(--ease-out) var(--dur-short); }
+.no.js mark:nth-of-type(2) { transition-delay: 120ms, 0ms; } .no.js mark:nth-of-type(3) { transition-delay: 240ms, 0ms; }
+.no.js.off mark { --bar: transparent; background-size: 0% 100%; color: var(--color-ink); text-decoration: underline wavy var(--color-error); text-underline-offset: 0.25em; transition-delay: 0ms; }
+.yes mark { background: none; background-image: linear-gradient(color-mix(in oklab, var(--color-accent) 28%, transparent), color-mix(in oklab, var(--color-accent) 28%, transparent)); background-repeat: no-repeat; background-position: 0 85%; background-size: 100% 40%; }
+@media (prefers-reduced-motion: reduce) {
+  details[open] .body, #out .flash { animation: none; }
+  .hero .eve, .no.js mark, .fill { transition: none; }
+}

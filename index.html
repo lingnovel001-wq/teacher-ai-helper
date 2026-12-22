@@ -24,11 +24,11 @@
 <p class="lead">備課、出題、寫評語、回家長訊息、趕公文：二十八件可以請 AI 起個頭的事，每件都附一段提示詞。</p>
 <div class="acts"><a class="btn btn--primary" href="#tasks">看二十八件事</a><a class="btn btn--secondary" href="#builder">組一段提示詞</a></div>
 </div>
-<figure class="photo"><img fetchpriority="high" src="day.jpg" width="1920" height="1080" alt="午後的教室：陽光穿過窗戶和樹影，落在綠色半牆、木椅，以及放著筆電和書的桌上"><figcaption>午後的教室</figcaption></figure>
+<figure class="photo" id="room"><img fetchpriority="high" src="day.jpg" width="1920" height="1080" alt="午後的教室：陽光穿過窗戶和樹影，落在綠色半牆、木椅，以及放著筆電和書的桌上"><img class="eve" src="evening.jpg" width="1920" height="1080" alt="" aria-hidden="true"><figcaption><label for="hour"><span id="when">午後的教室</span></label><input id="hour" type="range" min="0" max="100" value="0" aria-label="調整時間：午後到傍晚"></figcaption></figure>
 </section>
 
 <section class="container grid contents opens" id="tasks">
-<div class="head"><h2>從手邊那件事開始</h2><p>點開一件，把<span style="white-space:nowrap">【 】</span>換成自己班的內容，就能貼給 AI。</p></div>
+<div class="head"><h2>從手邊那件事開始</h2><p>點開一件，把<span style="white-space:nowrap">【 】</span>換成自己班的內容，就能貼給 AI。灰底的字可以直接點進去改，複製時會帶走你改好的版本。</p></div>
 <div class="toc"><div class="tabs" id="tabs" role="group" aria-label="分類"></div>
 <label for="q">搜尋全部</label><input id="q" type="search" placeholder="例如：學習單、公文、評語"></div>
 <div id="list" aria-live="polite"></div>
@@ -50,7 +50,7 @@
 
 <section class="container grid swap" id="rules">
 <h2>貼上去之前，先把個資藏好</h2>
-<div class="side no"><h3>塗黑的部分，一個字都不要貼給 AI</h3><p class="said">「<mark>四年三班 12 號王小明</mark>，<mark>媽媽電話 0912…</mark>，最近數學都不及格，<mark>爸媽剛分開</mark>，幫我寫給家長的訊息。」</p></div>
+<div class="side no" id="redact"><h3>這些字，一個都不要貼給 AI</h3><p class="said">「<mark>四年三班 12 號王小明</mark>，<mark>媽媽電話 0912…</mark>，最近數學都不及格，<mark>爸媽剛分開</mark>，幫我寫給家長的訊息。」</p><button class="btn btn--primary" type="button" id="ink" aria-pressed="true">還原</button></div>
 <div class="side yes"><h3>改成這樣，AI 一樣幫得上忙</h3><p class="said">「<mark>一位四年級學生</mark>最近數學練習常漏寫步驟，課堂上願意發問。幫我寫一則給家長的訊息，先肯定，再提<mark>一件在家可以做的事</mark>。」</p></section>
 <section class="container grid rules-s opens">
 <h2>用 AI 的六個習慣</h2>
@@ -126,21 +126,31 @@ const T=[
 ['admin','解決試算表的問題','用說的就能得到公式','我用 Google 試算表。A 欄是班級，B 欄是報名項目，C 欄是人數。\n我想知道每個班級的總人數，請給我公式，說明要貼在哪一格，並解釋每個部分的意思。','Gemini、ChatGPT','先用兩三列小資料試算，對了再套用全部。']
 ];
 const $=i=>document.getElementById(i),q=$('q'),list=$('list');let cur='prep';
-const row=(t,i,o)=>`<details${o?' open':''}><summary><h3>${t[1]}</h3><span class="std">${t[2]}</span><i aria-hidden="true"></i></summary><div class="body"><div class="well"><p id="p${i}">${t[3]}</p><button class="btn btn--primary copy" type="button" data-copy="p${i}">複製提示詞</button></div><dl class="facts"><dt>可以用</dt><dd>${t[4]}</dd><dt>用之前檢查</dt><dd>${t[5]}</dd></dl></div></details>`;
+const E={};const fill=(s,i)=>{let n=0;return s.replace(/【([^】]*)】/g,(m,x)=>{const k=i+'-'+(n++),v=E[k]??x;return `【<span class="fill" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="填入：${x||'內容'}" data-k="${k}">${v}</span>】`})};
+const row=(t,i,o)=>`<details${o?' open':''}><summary><h3>${t[1]}</h3><span class="std">${t[2]}</span><i aria-hidden="true"></i></summary><div class="body"><div class="well"><p id="p${i}">${fill(t[3],i)}</p><button class="btn btn--primary copy" type="button" data-copy="p${i}">複製提示詞</button></div><dl class="facts"><dt>可以用</dt><dd>${t[4]}</dd><dt>用之前檢查</dt><dd>${t[5]}</dd></dl></div></details>`;
 $('tabs').innerHTML=Object.entries(S).map(([k,v])=>`<button class="tab" type="button" data-k="${k}">${v}<b>${T.filter(t=>t[0]===k).length}</b></button>`).join('');
 const draw=()=>{const s=q.value.trim().toLowerCase(),r=T.map((t,i)=>[t,i]).filter(([t])=>s?(S[t[0]]+t.slice(1).join('')).toLowerCase().includes(s):t[0]===cur);
 list.innerHTML=r.map(([t,i],n)=>row(t,i,n===0)).join('')||'<p class="empty">沒有找到。換個短一點的詞，或清空搜尋看全部分類。</p>';
 document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',!s&&b.dataset.k===cur))};
 $('tabs').addEventListener('click',e=>{const k=e.target.dataset.k;if(k){cur=k;q.value='';draw()}});
 q.addEventListener('input',draw);
+list.addEventListener('input',e=>{const f=e.target.closest('.fill');if(f)E[f.dataset.k]=f.textContent});
+list.addEventListener('keydown',e=>{if(e.target.closest('.fill')&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
 const go=()=>{const k=location.hash.slice(1);if(S[k]){cur=k;q.value='';draw();$('tasks').scrollIntoView()}};
 addEventListener('hashchange',go);
-const make=()=>{const v=i=>$(i).value.trim();$('out').textContent=`你是有經驗的國小${v('subj')}老師，熟悉臺灣 108 課綱。\n請為${v('grade')}學生設計${v('want')}，主題是「${v('unit')||'【單元名稱】'}」，課堂時間 ${v('mins')}。\n學生的狀況：${v('need')||'【學生已經會什麼、容易卡在哪裡】'}。\n請依照這個狀況調整難度，列出需要的器材，並寫出我可以怎麼確認學生學會了。\n用繁體中文和臺灣的用語。不確定的資訊請標出來，不要自己編。`};
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);let last='';
+const make=e=>{const id=e?.target?.id,v=i=>`<b class="v${i===id?' flash':''}">${esc($(i).value.trim()||({unit:'【單元名稱】',need:'【學生已經會什麼、容易卡在哪裡】'})[i]||'')}</b>`;$('out').innerHTML=`你是有經驗的國小${v('subj')}老師，熟悉臺灣 108 課綱。\n請為${v('grade')}學生設計${v('want')}，主題是「${v('unit')}」，課堂時間 ${v('mins')}。\n學生的狀況：${v('need')}。\n請依照這個狀況調整難度，列出需要的器材，並寫出我可以怎麼確認學生學會了。\n用繁體中文和臺灣的用語。不確定的資訊請標出來，不要自己編。`};
 $('f').addEventListener('input',make);$('f').addEventListener('submit',e=>e.preventDefault());
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const p=$(b.dataset.copy);
 try{await navigator.clipboard.writeText(p.textContent);b.textContent='已複製'}catch{getSelection().selectAllChildren(p);b.textContent='已選取，請按 Ctrl+C'}
 setTimeout(()=>b.textContent='複製提示詞',2200)});
 addEventListener('claude:export',e=>e.detail.setRows('#list',T.map(t=>({分類:S[t[0]],可以做的事:t[1],會得到什麼:t[2],提示詞:t[3],可以用:t[4],用之前檢查:t[5]}))));
+const red=$('redact'),ink=$('ink');red.classList.add('js');
+ink.addEventListener('click',()=>{const on=red.classList.toggle('off');ink.setAttribute('aria-pressed',!on);ink.textContent=on?'把個資塗黑':'還原'});
+red.classList.add('off');ink.setAttribute('aria-pressed','false');ink.textContent='把個資塗黑';
+const room=$('room'),hour=$('hour'),when=$('when');
+const setT=t=>{room.style.setProperty('--t',t/100);when.textContent=t<35?'午後的教室':t<70?'快放學的教室':'傍晚的教室'};
+hour.addEventListener('input',()=>setT(+hour.value));setT(+hour.value);
 draw();make();go();
 }
 </script>
