@@ -18,13 +18,13 @@
 </header>
 
 <main id="top">
-<section class="container grid hero">
+<section class="hero">
 <div class="copy">
-<h1>老師現在可以<br>用 AI 做這些事</h1>
+<h1><span>老師現在可以</span><br><span>用 AI 做這些事</span></h1>
 <p class="lead">備課、出題、寫評語、回家長訊息、趕公文：二十八件可以請 AI 起個頭的事，每件都附一段提示詞。</p>
 <div class="acts"><a class="btn btn--primary" href="#tasks">看二十八件事</a><a class="btn btn--secondary" href="#builder">組一段提示詞</a></div>
 </div>
-<figure class="photo"><img src="day.jpg" width="1920" height="1080" alt="午後的教室：陽光穿過窗戶和樹影，落在綠色半牆、木椅，以及放著筆電和書的桌上"></figure>
+<figure class="photo"><img fetchpriority="high" src="day.jpg" width="1920" height="1080" alt="午後的教室：陽光穿過窗戶和樹影，落在綠色半牆、木椅，以及放著筆電和書的桌上"><figcaption>午後的教室</figcaption></figure>
 </section>
 
 <section class="container grid contents opens" id="tasks">
@@ -51,7 +51,9 @@
 <section class="container grid swap" id="rules">
 <h2>貼上去之前，先把個資藏好</h2>
 <div class="side no"><h3>塗黑的部分，一個字都不要貼給 AI</h3><p class="said">「<mark>四年三班 12 號王小明</mark>，<mark>媽媽電話 0912…</mark>，最近數學都不及格，<mark>爸媽剛分開</mark>，幫我寫給家長的訊息。」</p></div>
-<div class="side yes"><h3>改成這樣，AI 一樣幫得上忙</h3><p class="said">「<mark>一位四年級學生</mark>最近數學練習常漏寫步驟，課堂上願意發問。幫我寫一則給家長的訊息，先肯定，再提<mark>一件在家可以做的事</mark>。」</p></div>
+<div class="side yes"><h3>改成這樣，AI 一樣幫得上忙</h3><p class="said">「<mark>一位四年級學生</mark>最近數學練習常漏寫步驟，課堂上願意發問。幫我寫一則給家長的訊息，先肯定，再提<mark>一件在家可以做的事</mark>。」</p></section>
+<section class="container grid rules-s opens">
+<h2>用 AI 的六個習慣</h2>
 <ol class="rules">
 <li><h3>內容要自己看過</h3><p>AI 會寫錯年代、算錯答案、編出不存在的書。教案和試題用之前，親自對一次課本。</p></li>
 <li><h3>用了就寫清楚</h3><p>教材或公告用到 AI，標示工具與用途，不把產出當成自己的原創。</p></li>
@@ -125,7 +127,7 @@ const T=[
 ];
 const $=i=>document.getElementById(i),q=$('q'),list=$('list');let cur='prep';
 const row=(t,i,o)=>`<details${o?' open':''}><summary><h3>${t[1]}</h3><span class="std">${t[2]}</span><i aria-hidden="true"></i></summary><div class="body"><div class="well"><p id="p${i}">${t[3]}</p><button class="btn btn--primary copy" type="button" data-copy="p${i}">複製提示詞</button></div><dl class="facts"><dt>可以用</dt><dd>${t[4]}</dd><dt>用之前檢查</dt><dd>${t[5]}</dd></dl></div></details>`;
-$('tabs').innerHTML=Object.entries(S).map(([k,v])=>`<button class="tab" type="button" data-k="${k}">${v}</button>`).join('');
+$('tabs').innerHTML=Object.entries(S).map(([k,v])=>`<button class="tab" type="button" data-k="${k}">${v}<b>${T.filter(t=>t[0]===k).length}</b></button>`).join('');
 const draw=()=>{const s=q.value.trim().toLowerCase(),r=T.map((t,i)=>[t,i]).filter(([t])=>s?(S[t[0]]+t.slice(1).join('')).toLowerCase().includes(s):t[0]===cur);
 list.innerHTML=r.map(([t,i],n)=>row(t,i,n===0)).join('')||'<p class="empty">沒有找到。換個短一點的詞，或清空搜尋看全部分類。</p>';
 document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',!s&&b.dataset.k===cur))};
