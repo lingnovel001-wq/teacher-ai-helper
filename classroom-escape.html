@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>消失的下課鐘｜空堂小幫手・三分鐘教室逃脫</title>
+<style>
+:root{--paper:#fbf8ef;--ink:#39463b;--muted:#7d8577;--sage:#78896d;--green:#3e6150;--line:#dedbc9;--gold:#bd9752;--rose:#b4776e;--cream:#fffdf7;--serif:"Noto Serif TC","Songti TC","PMingLiU",Georgia,serif;--sans:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);min-height:100vh}button,a{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #bd9752;outline-offset:4px}button:disabled{cursor:default}h1,h2,h3,p{margin:0}h1,h2{font-family:var(--serif);font-weight:650;line-height:1.35}a{text-decoration:none}svg{display:block}button{border:none}
+.shell{width:min(1440px,calc(100% - 64px));margin:auto}.top{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:650;letter-spacing:.075em}.logo-mark{width:38px;height:38px;border:1px solid #b7c0ab;border-radius:50%;background:#f5f3e8;display:grid;place-items:center}
+.small{font-size:12px;color:var(--muted);letter-spacing:.07em}.status{display:flex;align-items:center;gap:19px}.timer{display:flex;align-items:center;gap:8px;font:650 25px/1 var(--sans);font-variant-numeric:tabular-nums}.timer span{color:var(--muted);font-size:12px}.timer.low{color:var(--rose)}.key-meter{display:flex;align-items:center;gap:7px}.key-slot{width:33px;height:34px;border:1px dashed #b6b8a5;border-radius:50%;color:#b6b8a5;display:grid;place-items:center;background:#f7f6ee}.key-slot.done{border:1px solid #c9a76a;background:#f5e9c8;color:#9d722f;animation:keypop .65s ease}.key-slot svg{width:20px;height:20px}
+@keyframes keypop{0%{transform:scale(.7) rotate(-20deg)}65%{transform:scale(1.16)}100%{transform:scale(1)}}
+.heading{padding:24px 0 19px;display:flex;justify-content:space-between;align-items:end;gap:15px}.eyebrow{font-size:11px;letter-spacing:.18em;color:var(--sage);font-weight:650;text-transform:uppercase}.heading h1{font-size:clamp(28px,3.4vw,45px);letter-spacing:.06em;margin:.25rem 0}.heading p{color:var(--muted);font-size:14px}.scene-layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:20px;align-items:start}
+.stage{position:relative;border:1.5px solid #bcbca8;border-radius:10px;background:#f6eddb;overflow:hidden;box-shadow:0 10px 28px #55503a15;isolation:isolate}.scene{width:100%;height:auto;aspect-ratio:1000/600}.stage-caption{position:absolute;top:12px;left:15px;font-size:10px;letter-spacing:.14em;padding:5px 9px;border:1px solid #d6cdb5;background:#fffcf0df;border-radius:4px;color:#75806a}.stage-night{position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,transparent 25%,#6e6a4610 90%);z-index:1}
+.hotspot{position:absolute;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 11px 6px 7px;max-width:42%;border-radius:30px;border:1px solid #8d9274;background:#fffcf1ee;box-shadow:0 5px 15px #544b2920;font-size:clamp(11px,1.15vw,15px);font-weight:650;white-space:nowrap;z-index:3;transform:translate(-50%,-50%);transition:background .15s,box-shadow .15s,transform .15s;min-height:43px}.hotspot:hover,.hotspot:focus-visible{transform:translate(-50%,-50%) scale(1.04);background:#fffdf6;border-color:#967847;box-shadow:0 0 0 5px #dcbf7555}.hotspot span:first-child{border-radius:50%;width:24px;height:24px;background:#f0e4bd;color:#8b682c;display:grid;place-items:center;font-size:12px;flex:none}.hotspot.done{background:#e7eddf;border-color:#849c79;color:#3f644c}.hotspot.done span:first-child{background:#d0dfc6;color:#3f644c}.door-btn{background:#e7dfc8}.door-btn.ready{background:#f8e4a8;border-color:#ae864b;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px #dabc6c40}}
+#doorPanel{transform-origin:824px 270px;transition:transform 1.2s cubic-bezier(.25,.8,.2,1);transform-box:view-box}.stage.open #doorPanel{transform:scaleX(.12)}.door-light{opacity:0;transition:opacity 1s}.stage.open .door-light{opacity:1}
+#drawerFront{transform-box:view-box;transform-origin:365px 485px;transition:transform .33s ease}#drawerInside{opacity:0;transition:opacity .25s}
+.stage.inspect-0 #drawerFront{transform:translateY(13px) scaleY(.88)}.stage.inspect-0 #drawerInside{opacity:1}
+#bookPage{transform-box:view-box;transform-origin:509px 374px;opacity:0}.stage.inspect-1 #bookPage{animation:flip .44s ease-in-out both}
+@keyframes flip{0%{opacity:0;transform:scaleX(.92) skewY(0deg)}20%{opacity:1}65%{transform:scaleX(-.25) skewY(-7deg);opacity:.95}100%{transform:scaleX(-1);opacity:0}}
+#screenGlow{opacity:0;transition:opacity .25s}.stage.inspect-2 #screenGlow{opacity:.8}.stage.inspect-2 #screenGlow{animation:glow .5s ease}.board-key.earned{stroke:#f2d98f;filter:drop-shadow(0 0 5px #f2d98f);opacity:1}
+@keyframes glow{0%{opacity:0}50%{opacity:1}100%{opacity:.8}}
+.match-card{display:block;width:100%;padding:10px 13px;border:1px solid #dadac8;background:#fffdf7;border-radius:7px;text-align:left;min-height:45px;font-size:14px;margin:6px 0;cursor:grab}.match-card.picked{border-color:#718b64;background:#eaf1e2;box-shadow:inset 4px 0 #91a481}.match-card.assigned{background:#e9eee1;color:#557051;font-size:13px}.match-bins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}.bin{border:1px dashed #b2b59d;min-height:94px;background:#f4f1e4;border-radius:7px;padding:10px 5px;text-align:center;font-size:13px;display:flex;flex-direction:column;gap:6px;justify-content:center;align-items:center}.bin b{font-size:14px;color:#57704c}.bin small{font-size:11px;color:#697461}.bin.ready{border-color:#9aab87;background:#edf2e5}.bin.filled{border-style:solid;background:#e5ecdc}
+@media(max-width:690px){.scene{aspect-ratio:1000/640}.hotspot#spot1{left:50%!important;top:58%!important}.hotspot#spot2{left:72%!important;top:68%!important}.hotspot#door{left:86%!important;top:44%!important}.match-card{font-size:13px}.bin{padding:7px 4px;min-height:81px}}.side{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:20px 18px;box-shadow:0 4px 18px #6f6a4d0a}
+.side h2{font-size:20px;margin:0 0 5px}.side p{color:var(--muted);font-size:13px}.journal{margin:18px 0 22px;display:grid;gap:11px}.task{display:flex;align-items:center;gap:11px;text-align:left;border:1px solid #e4e1d1;background:#faf8ef;padding:12px;border-radius:6px;width:100%;min-height:64px;transition:border-color .2s,background .2s}.task:hover{border-color:var(--sage);background:#f2f4e9}.task .num{width:33px;height:34px;display:grid;place-items:center;font-family:var(--serif);font-size:19px;color:#827a51;background:#f0e8cd;border-radius:50%;flex-shrink:0}.task .label{font-weight:650;font-size:14px}.task small{display:block;font-size:11px;color:var(--muted)}.task.solved{background:#edf1e7;border-color:#a7b899}.task.solved .num{background:#d2e0c6;color:var(--green)}.side hr{border:0;border-top:1px dashed var(--line);margin:18px 0}.side .clue{font-size:13px;color:#697861}.softbtn{width:100%;padding:10px 13px;border:1px solid #bfbeab;background:transparent;border-radius:6px;color:#66755e;font-size:13px;font-weight:650;display:flex;gap:9px;justify-content:center;align-items:center}.softbtn:hover{background:#eef1e6}.foot{display:flex;justify-content:space-between;gap:18px;padding:18px 0 28px;color:var(--muted);font-size:12px;align-items:center}.foot button{color:var(--muted);background:none;text-decoration:underline;text-underline-offset:4px}
+.overlay{position:fixed;inset:0;z-index:20;background:#2d3828a8;backdrop-filter:blur(5px);display:grid;place-items:center;padding:20px;overflow-y:auto}.overlay[hidden]{display:none}.panel{width:min(610px,100%);max-height:calc(100dvh - 40px);overflow-y:auto;background:#fffdf5;border:1px solid #d3cbb3;box-shadow:0 22px 80px #222d2550;border-radius:14px;padding:28px;position:relative;animation:appear .25s ease}.panel::before{content:"";position:absolute;inset:7px;border:1px dashed #ddd5bd;border-radius:10px;pointer-events:none}.panel h2{font-size:clamp(23px,4vw,31px);margin:6px 0}.panel .sub{font-size:14px;color:var(--muted);margin:0 0 20px}.panel .inner{position:relative}.close{position:absolute;right:2px;top:1px;padding:7px 12px;border:1px solid #dad6c5;color:#70806b;background:transparent;border-radius:50%;font-size:18px;line-height:1}.primary{background:#657a5e;color:white;border-radius:7px;font-weight:650;padding:12px 19px;display:inline-flex;align-items:center;gap:9px;min-height:45px;justify-content:center}.primary:hover{background:#4c6545}.primary:disabled{background:#aab2a5}.choice{border:1px solid #dfdac8;border-radius:7px;background:#fcfaf2;padding:10px 12px;text-align:left;font-size:14px;min-height:46px;transition:all .15s}.choice:hover{border-color:#a5b198;background:#f1f4e9}.choice.selected{border-color:#7c936d;background:#edf2e5;box-shadow:inset 3px 0 #8d9f7c}.choice.correct{border-color:#7c936d;background:#edf2e5}.choice.wrong{border-color:var(--rose);background:#faeee7;animation:shake .28s}.choice .tag{font-size:11px;color:var(--muted);display:block}.choices{display:grid;gap:8px}.two{grid-template-columns:1fr 1fr}.feedback{margin:12px 0;color:#a36258;font-size:13px;min-height:22px}.actions{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}.actions .link{background:none;color:#6a7d5f;text-decoration:underline;text-underline-offset:3px;font-size:13px}.note{background:#faf3dc;border:1px solid #e4d4a8;padding:12px 14px;margin:14px 0;border-radius:6px;font-size:13px;color:#786337}.clue-tag{font-size:11px;letter-spacing:.12em;color:#9c8650}.workarea{background:#fbfaf2;border:1px solid var(--line);padding:12px;margin-bottom:14px;border-radius:8px}.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.slot{border:1px dashed #b9bea9;background:#f1f2e8;border-radius:5px;min-height:62px;display:grid;place-items:center;text-align:center;font-size:12px;padding:7px;color:#64815f}.slot.filled{background:#e6ebd9;border-style:solid;color:#435e44}.slot button{padding:4px 7px;font-size:12px;background:none}
+.paper-comment{padding:15px 15px 10px;background:repeating-linear-gradient(#fffdf5,#fffdf5 29px,#dce1d2 30px);border:1px solid #e2dfce;box-shadow:2px 4px 0 #eae7d7;margin:10px 0 16px;line-height:1.9}.paper-comment b{color:#697b60}.match-row{padding:10px 0;border-bottom:1px dashed #dcd9c6;display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:12px;align-items:center;font-size:14px}.match-row:last-child{border-bottom:none}.match-row select{width:100%;background:#fffdf7;border:1px solid #b9bda9;border-radius:6px;min-height:41px;color:#435943;padding:6px}.bigkey{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;color:#a67c34;background:#f2e7c6;margin:0 auto 12px}.bigkey svg{width:40px;height:40px}.success{text-align:center}.success .note{text-align:left}.intro{width:min(650px,100%);text-align:center;padding:36px 32px}.intro .artmark{width:84px;height:84px;border:1px solid #c5c9ae;background:#edf0df;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center}.intro .artmark svg{width:54px;height:54px}.intro h2{font-size:clamp(32px,6vw,46px)}.intro .copy{margin:12px auto 20px;max-width:420px;color:#687263;font-size:15px}.intro .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0;text-align:left}.rule{border:1px solid #dddcca;background:#faf8ee;border-radius:7px;padding:11px;font-size:12px;color:var(--muted)}.rule strong{display:block;font-size:14px;color:var(--ink);margin-bottom:3px}.intro .primary{padding:13px 30px}.muted{color:var(--muted)}.stamp{display:inline-block;color:#986f38;border:2px solid #b99c61;border-radius:6px;padding:6px 11px;margin:7px 0 12px;transform:rotate(-3deg);font-weight:700;letter-spacing:.2em}.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:25}.confetti i{position:absolute;top:-10px;width:8px;height:15px;background:#d8b575;animation:fall 1.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(350deg);opacity:.2}}@keyframes appear{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}} 
+@media(max-width:920px){.shell{width:calc(100% - 32px)}.scene-layout{grid-template-columns:minmax(0,1fr) 250px}.hotspot{font-size:12px;gap:5px;padding:5px 8px}.heading{padding:20px 0 15px}.side{padding:15px 12px}.status{gap:12px}}
+@media(max-width:690px){.shell{width:calc(100% - 22px)}.top{padding:12px 0;gap:10px}.logo{font-size:13px;letter-spacing:.02em}.logo-mark{width:29px;height:29px}.small{display:none}.status{gap:7px}.timer{font-size:21px}.timer span{display:none}.key-slot{width:27px;height:27px}.key-slot svg{width:16px;height:16px}.key-meter{gap:4px}.heading{padding:16px 0 14px;display:block}.heading h1{font-size:31px}.heading p{font-size:12px}.scene-layout{display:block}.scene{aspect-ratio:1000/700}.hotspot{min-height:38px;font-size:11px;max-width:48%;padding:4px 6px}.hotspot span:first-child{width:21px;height:21px}.stage-caption{top:7px;left:8px;font-size:8px;padding:3px 5px}.side{margin-top:12px;padding:14px}.side h2{font-size:18px}.journal{grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.task{padding:7px;min-height:72px;display:block}.task .num{width:25px;height:25px;font-size:14px;margin-bottom:3px}.task .label{font-size:12px;line-height:1.2}.task small{display:none}.side hr,.side .clue{display:none}.foot{font-size:10px;padding:14px 0 22px}.overlay{padding:10px}.panel{padding:22px 17px;max-height:calc(100dvh - 20px)}.intro .rules{gap:6px}.rule{padding:8px}.two{grid-template-columns:1fr}.choice{min-height:44px}.match-row{grid-template-columns:1fr 126px;gap:8px}.panel .sub{margin-bottom:12px}.actions{margin-top:10px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>.escape-back{color:#64755e;text-decoration:underline;text-underline-offset:4px;font-size:13px;display:inline-block;padding:7px 0}.foot{flex-wrap:wrap}.foot .escape-back{min-height:36px}</style></head>
+<body>
+<svg style="display:none" aria-hidden="true"><symbol id="key" viewBox="0 0 30 28"><path d="M11 16a7 7 0 1 1 4 4l9-9h4v4h-3v3h-4l-6 6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.5" cy="9" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol></svg>
+<main class="shell">
+<header class="top">
+<div class="logo"><div class="logo-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="28" height="28"><path d="M14 33Q20 20 26 8M20 22Q6 22 7 13Q20 12 20 22M23 16Q22 6 32 6Q33 16 23 16M16 28Q8 30 7 24Q13 21 16 28" fill="none" stroke="#778b6e" stroke-width="1.7" stroke-linecap="round"/></svg></div>空堂小幫手 <span class="small">・課後挑戰</span></div>
+<div class="status"><div class="timer" id="timer"><span>剩餘時間</span><b id="clock">03:00</b></div><div class="key-meter" aria-label="鑰匙進度"><div class="key-slot" id="k0"><svg><use href="#key"/></svg></div><div class="key-slot" id="k1"><svg><use href="#key"/></svg></div><div class="key-slot" id="k2"><svg><use href="#key"/></svg></div><b id="count">0/3</b></div></div>
+</header>
+<section class="heading"><div><div class="eyebrow">THE QUIET CLASSROOM · EPISODE 01</div><h1>消失的下課鐘</h1><p>找出教室裡的三個線索，完成任務，打開下一堂課的門。</p></div><div class="small">午後 15:00・空堂教室</div></section>
+<div class="scene-layout">
+<div class="stage" id="stage">
+<svg class="scene" viewBox="0 0 1000 600" role="img" aria-label="手繪日系教室，前方教師桌有抽屜、作業簿和電腦，右側有上鎖的門。">
+<defs>
+<pattern id="paper" width="45" height="45" patternUnits="userSpaceOnUse"><circle cx="7" cy="13" r="1" fill="#a99a7444"/><circle cx="26" cy="31" r=".7" fill="#a99a7444"/><path d="M11 38l3-1M35 7l2 1" stroke="#b9ad8d" opacity=".22"/></pattern>
+<pattern id="wood" width="180" height="40" patternUnits="userSpaceOnUse"><rect width="180" height="40" fill="#dcc5a3"/><path d="M0 0H180 M22 17q60-12 112 0M50 32q45-8 98 0" stroke="#ad906435" fill="none"/></pattern>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbf5e5"/><stop offset="1" stop-color="#e3d8b9"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#cbdccb"/><stop offset="1" stop-color="#e9eecb"/></linearGradient>
+<linearGradient id="glass" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#c5d6c4"/><stop offset="1" stop-color="#ecedd0"/></linearGradient>
+<linearGradient id="sun" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff6b3" stop-opacity=".5"/><stop offset="1" stop-color="#fff6b3" stop-opacity="0"/></linearGradient>
+<filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".021" numOctaves="2" seed="4" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs>
+<rect width="1000" height="600" fill="url(#wall)"/><rect width="1000" height="600" fill="url(#paper)"/>
+<!-- perspective floor and gentle light -->
+<path d="M0 418L1000 422V600H0z" fill="url(#wood)" stroke="#c3ad88" stroke-width="2"/><path d="M0 418L1000 422" stroke="#978e74" stroke-width="4" opacity=".7"/>
+<g stroke="#a98d63" stroke-width="1.3" opacity=".35"><path d="M80 418L-80 600M260 419L187 600M446 420L446 600M630 421L710 600M809 422L1000 600M980 422L1200 600"/><path d="M0 475H1000M0 535H1000"/></g>
+<!-- left windows -->
+<g stroke="#a5a992" stroke-width="3" filter="url(#rough)">
+<rect x="35" y="55" width="252" height="245" rx="3" fill="#e8e7cf"/><rect x="46" y="66" width="230" height="224" fill="url(#sky)" stroke="#c3bfa8"/>
+<g stroke="#9fac8a" stroke-width="2" opacity=".9"><path d="M48 255Q53 160 84 193Q115 158 134 237Q178 147 221 201Q253 152 274 218V287H48z" fill="#9ab096"/><path d="M49 273Q79 216 102 257Q163 191 198 259Q234 194 274 245V289H49z" fill="#bac7a1"/></g>
+<path d="M50 148Q87 132 124 145T193 144" fill="none" stroke="#f6f3da" stroke-width="8" opacity=".8"/><path d="M158 67V291M46 178H277" stroke="#c8c6ad" stroke-width="7"/><path d="M46 66l230 224M86 66l190 187" stroke="#fff7cf" stroke-width="4" opacity=".38"/>
+<path d="M27 45h265" stroke="#b2a78c" stroke-width="5" stroke-linecap="round"/><path d="M33 47q24 18 20 82t-9 111q20-1 34 7l-5 49H29Q48 198 28 105z" fill="#f0e8cd" stroke="#c2baa4"/>
+<path d="M293 48q-28 48-12 114 6 32 1 75l-25 14 10 45h34q-13-59-7-125z" fill="#f0e8cd" stroke="#c2baa4"/>
+<path d="M22 303H300" stroke="#b4ac97" stroke-width="8" stroke-linecap="round"/>
+</g>
+<path d="M46 177L276 177 710 582 282 585z" fill="url(#sun)" opacity=".7"/>
+<!-- chalkboard -->
+<g filter="url(#rough)" stroke-linejoin="round"><rect x="319" y="72" width="430" height="225" rx="5" fill="#ae9b70" stroke="#8b856e" stroke-width="2"/><rect x="327" y="80" width="414" height="209" rx="2" fill="#496a51" stroke="#788367" stroke-width="3"/><path d="M348 115q160-14 338 1M353 263q160 11 360 0" stroke="#9baa7f" fill="none" opacity=".16"/><text x="535" y="141" text-anchor="middle" font-size="15" letter-spacing="4" fill="#e9edc9" font-family="serif">今 日 任 務</text><text x="535" y="183" text-anchor="middle" font-size="28" fill="#f1efd5" font-family="serif" letter-spacing="3">找 到 三 把 鑰 匙</text><path d="M452 204Q522 207 615 204" stroke="#dfdcb5" stroke-width="2" fill="none"/><g fill="none" stroke="#d6ddbd" stroke-width="2.4" opacity=".8"><g id="boardKey0" class="board-key"><circle cx="432" cy="244" r="10"/><path d="M442 244h22m-8 0v7"/></g><g id="boardKey1" class="board-key"><circle cx="532" cy="244" r="10"/><path d="M542 244h22m-8 0v7"/></g><g id="boardKey2" class="board-key"><circle cx="632" cy="244" r="10"/><path d="M642 244h22m-8 0v7"/></g></g><rect x="313" y="291" width="442" height="8" fill="#b5a47f"/><rect x="350" y="286" width="22" height="5" rx="2" fill="#f5f0d4"/><rect x="696" y="283" width="34" height="9" rx="2" fill="#ba9273"/></g>
+<!-- clock -->
+<g stroke="#a6a28c" stroke-width="2.5" filter="url(#rough)"><circle cx="535" cy="41" r="26" fill="#eee8d2"/><circle cx="535" cy="41" r="21" fill="#fffbed"/><path d="M535 23v4M535 55v4M517 41h4M549 41h4M535 41l0-13M535 41l14 0" stroke="#748275" stroke-linecap="round"/><circle cx="535" cy="41" r="2" fill="#748275"/></g>
+<!-- books and tall cabinet -->
+<g filter="url(#rough)" stroke="#a49477" stroke-width="2.4">
+<rect x="28" y="332" width="187" height="91" rx="4" fill="#c3ad85"/><rect x="35" y="342" width="173" height="31" fill="#e8d9b9"/><rect x="35" y="377" width="173" height="38" fill="#e8d9b9"/>
+<g><rect x="40" y="344" width="16" height="28" rx="2" fill="#b6bfa6"/><rect x="58" y="344" width="13" height="28" fill="#bf9290"/><rect x="73" y="344" width="18" height="28" fill="#d4bb7f"/><rect x="93" y="344" width="14" height="28" fill="#b5c5b1"/><path d="M112 372l8-29 17 5-8 24z" fill="#e4d5af"/><rect x="142" y="348" width="27" height="24" rx="2" fill="#9fb29d"/><rect x="173" y="343" width="18" height="29" fill="#d4b5a5"/></g>
+<g><rect x="45" y="386" width="67" height="11" rx="2" fill="#b6be9e"/><rect x="49" y="398" width="64" height="10" rx="2" fill="#c59984"/><rect x="133" y="384" width="52" height="29" rx="4" fill="#f1e4c7"/><circle cx="159" cy="392" r="2" fill="#a49477"/></g>
+<path d="M190 332q-6-46 8-56M190 316q-31-30-20-40 27 8 20 40M190 302q20-32 30-26 9 24-30 26" stroke="#879a72" fill="#aab995"/>
+<path d="M178 314l29 0-4 18h-21z" fill="#c5a583"/>
+</g>
+<!-- exit door, light beneath -->
+<g filter="url(#rough)" stroke-linejoin="round"><rect x="817" y="83" width="145" height="342" rx="3" fill="#a19475" stroke="#8c866d" stroke-width="2"/><rect x="824" y="91" width="131" height="328" rx="2" fill="#cbb48a"/><rect class="door-light" x="824" y="91" width="131" height="328" fill="#ffeab2"/><g id="doorPanel" stroke="#9d8765" stroke-width="2"><rect x="824" y="91" width="131" height="328" fill="#d3bd94"/><rect x="836" y="105" width="108" height="120" fill="#ccb78b"/><rect x="844" y="114" width="92" height="103" fill="url(#glass)" stroke="#a4a891"/><path d="M890 114v103M844 165h92" stroke="#b4b497"/><path d="M846 233h89v174h-89z" fill="#d9c29a"/><rect x="929" y="259" width="15" height="39" rx="3" fill="#9d8c64"/><circle cx="936.5" cy="278" r="5" fill="#e7d6a4" stroke="#8a805f"/><path d="M933 292l3-5 3 5z" fill="#7f7659"/><path d="M855 330q40-6 76-1" stroke="#d1b88e" fill="none"/></g><rect x="855" y="60" width="70" height="24" rx="4" fill="#809274"/><text x="890" y="76" fill="#fffbe9" font-size="12" font-family="serif" text-anchor="middle" letter-spacing="2">教 室</text></g>
+<!-- note on wall -->
+<g filter="url(#rough)" transform="rotate(-3 782 168)"><rect x="765" y="141" width="38" height="61" fill="#ead9ac" stroke="#bfa87a"/><path d="M775 150h18m-18 8h14m-14 8h16m-16 8h14" stroke="#9e946d" stroke-width="1.2"/><rect x="775" y="136" width="17" height="9" fill="#d7c7a1" opacity=".9"/></g>
+<!-- Front large teacher table, drawers and realistic desk objects -->
+<g filter="url(#rough)" stroke="#9e8c6d" stroke-width="2.4" stroke-linejoin="round">
+<path d="M212 429l509 0 47 117H244z" fill="#b49c76"/><path d="M233 399h495l40 37H210z" fill="#ead3ab"/><path d="M211 436h558v17H211z" fill="#c0a579"/><path d="M232 453v108h30V453M717 453v108h28V453" fill="#afa17b"/><path d="M268 456h192v94H268z" fill="#c5ad83"/><g id="drawerInside"><rect x="278" y="460" width="172" height="33" rx="3" fill="#97896c"/><path d="M304 467l43-4 27 20-55 6z" fill="#e8dfbf"/><path d="M359 465l51 3-5 20-59-2z" fill="#d5c698"/></g><g id="drawerFront"><rect x="276" y="460" width="176" height="27" rx="4" fill="#ddc8a0"/><path d="M350 471h25" stroke="#857a5c" stroke-width="4" stroke-linecap="round"/></g><rect x="276" y="492" width="176" height="48" rx="4" fill="#dfcaa4"/><path d="M350 511h25" stroke="#857a5c" stroke-width="4" stroke-linecap="round"/>
+<path d="M471 457h235v91H471z" fill="#d3be95"/><path d="M480 467h218v69H480z" fill="#cdb78e"/><path d="M271 420l400-1" stroke="#c5ae84" stroke-width="1.3" opacity=".7"/>
+</g>
+<!-- teacher desk drawer clue folder / pencil -->
+<g filter="url(#rough)" stroke="#a99a79" stroke-width="1.8"><path d="M244 381l103 5 37 22-108 7z" fill="#c7cba7"/><path d="M252 378l96 5 32 23-105 7z" fill="#e8e6cd"/><path d="M255 382l76 5 29 19-81 2z" fill="#faf4df"/><path d="M269 388l60 5m-52 3 59 4" stroke="#aaab8f"/><path d="M249 404l84-10" stroke="#a78b5b" stroke-width="5" stroke-linecap="round"/><path d="M334 394l7-1-7 5z" fill="#f2dfad"/><circle cx="321" cy="366" r="3" fill="#ba8d61"/></g>
+<!-- open homework book -->
+<g filter="url(#rough)" stroke="#b6a685" stroke-width="1.8"><path d="M430 375q37-20 79-3 35-22 70-4l29 56q-48-16-85 12-42-23-98-11z" fill="#b5bea2"/><path d="M430 367q40-14 79 4 39-23 72-7l25 54q-48-12-85 13-42-24-98-10z" fill="#fff8df"/><path d="M509 372l12 59" stroke="#c3b58d"/><path id="bookPage" d="M509 371q39-23 72-7l25 54q-48-12-85 13z" fill="#fffaf0" stroke="#c3b58d"/><path d="M442 382q34-7 57 6M441 391q34-6 61 7M440 400q37-5 63 7M442 410q34-5 64 8M522 385q33-15 60-9M525 396q30-16 61-9M529 406q29-14 60-7" fill="none" stroke="#c6c2a2" stroke-width="1.4"/><g stroke="#b77969" fill="none" stroke-width="2"><path d="M558 394q20 11 30-7M490 393l7 7 6-11"/></g></g>
+<!-- computer and mug -->
+<g filter="url(#rough)" stroke="#899387" stroke-width="2.4"><path d="M628 340l78 0 17 66h-113z" fill="#bdbfb0"/><path d="M615 337h99l12 64H604z" fill="#b4bea9"/><path d="M620 343h89l10 51H613z" fill="#e4e9d4"/><path id="screenGlow" d="M620 343h89l10 51H613z" fill="#fff5bd" stroke="none"/><rect x="634" y="353" width="58" height="7" rx="2" fill="#91a286" stroke="none"/><path d="M634 369h52m-52 8h48m-48 8h33" stroke="#a7b69c" stroke-width="3"/><path d="M605 401h121l21 20H590z" fill="#d1d4c1"/><path d="M619 409h91m-87 5h80" stroke="#adb7a1" stroke-width="2"/><circle cx="665" cy="340" r="1" stroke="#66806b"/><path d="M749 377h24v27q-12 9-24 0z" fill="#b9a18c" stroke="#a59076"/><path d="M773 381q17-5 16 7-1 10-16 10" fill="none" stroke="#a59076"/><path d="M757 372q-6-10 1-16m6 16q-3-8 3-13" fill="none" stroke="#d4c5ab" opacity=".65"/></g>
+<!-- chair and tiny flower on sill -->
+<g filter="url(#rough)" stroke="#a7997e" stroke-width="2.2"><path d="M72 449l106 7-13 82-84-8z" fill="#c3ae87"/><path d="M77 442l92 6 2 15-98-6z" fill="#d9c7a0"/><path d="M83 531l-8 52m87-43 7 43" fill="none" stroke-width="7"/><path d="M91 480l65 0 1 44-66-7z" fill="#d5c39b"/><path d="M118 303l1-31M120 283q18-12 19-23-17-5-19 23M118 288q-20-15-18-24 15-3 18 24" fill="#afc19d" stroke="#8e9e7d"/><path d="M109 291h20l-3 12h-15z" fill="#c4a582"/></g>
+<rect width="1000" height="600" fill="url(#paper)" opacity=".4" pointer-events="none"/>
+</svg>
+<div class="stage-caption">線索地圖 · 點擊發光標記</div>
+<div class="stage-night"></div>
+<button class="hotspot" id="spot0" style="left:31%;top:81%" data-task="0"><span>01</span>教師桌抽屜</button>
+<button class="hotspot" id="spot1" style="left:51%;top:61%" data-task="1"><span>02</span>學生作業簿</button>
+<button class="hotspot" id="spot2" style="left:68%;top:58%" data-task="2"><span>03</span>教室電腦</button>
+<button class="hotspot door-btn" id="door" style="left:89%;top:47%"><span>🔒</span>出入口</button>
+</div>
+<aside class="side"><div class="eyebrow">FIELD NOTES</div><h2>探索手帳</h2><p id="journal-text">教室裡藏著三道教學謎題。從你最感興趣的線索開始。</p>
+<div class="journal" id="journal">
+<button class="task" data-task="0" id="task0"><span class="num">Ⅰ</span><span><span class="label">遺失的提示詞</span><small>備課・結構化指令</small></span></button>
+<button class="task" data-task="1" id="task1"><span class="num">Ⅱ</span><span><span class="label">被圈起的作業</span><small>評量・教師把關</small></span></button>
+<button class="task" data-task="2" id="task2"><span class="num">Ⅲ</span><span><span class="label">混亂的電腦桌面</span><small>分類・實際應用</small></span></button>
+</div>
+<hr><p class="clue">提示：答錯不扣分，找到正確方向比追求速度更重要。三把鑰匙都亮起後，記得去開門。</p>
+<button id="hintBtn" class="softbtn" type="button">💡 需要一點提示</button>
+</aside>
+</div>
+<footer class="foot"><a href="airy-preview.html#escape-room" class="escape-back">← 返回教學手帳</a><span>空堂小幫手｜三分鐘教室逃脫</span><button id="restart" type="button">重新開始</button></footer>
+</main>
+
+<div class="overlay" id="intro"><div class="panel intro" role="dialog" aria-modal="true" aria-labelledby="intro-title"><div class="inner">
+<div class="artmark"><svg viewBox="0 0 70 70" aria-hidden="true"><path d="M18 60V14q17-4 34 0v46z" fill="#d5b98c" stroke="#89967c" stroke-width="2"/><path d="M22 18h26v29H22z" fill="#e9ebd2" stroke="#90a28b" stroke-width="2"/><path d="M35 18v29M22 33h26M18 60h34" stroke="#a8a98b" stroke-width="2"/><circle cx="44" cy="52" r="3" fill="#9b8055"/><path d="M9 60h54" stroke="#89967c" stroke-width="2"/><path d="M9 48q-7-15 7-18" fill="none" stroke="#91a985" stroke-width="2"/></svg></div>
+<div class="eyebrow">空堂小幫手 · EXTRA MISSION</div><h2 id="intro-title">三分鐘教室逃脫</h2><p class="copy">下課鐘沒有響。門口的鎖上有三道凹槽，而教室裡的物件似乎藏著線索。老師，準備好解開它們了嗎？</p>
+<div class="rules"><div class="rule"><strong>尋找線索</strong>點擊三個教室物件</div><div class="rule"><strong>解開謎題</strong>拼提示詞、找問題、配對</div><div class="rule"><strong>打開教室門</strong>集齊三把鑰匙</div></div>
+<button class="primary" id="start">開始探索 <span>→</span></button><p class="small" style="margin-top:12px">計時只是挑戰，超時也可以繼續。</p><p><a class="escape-back" href="airy-preview.html#escape-room">← 返回教學手帳</a></p>
+</div></div></div>
+<div class="overlay" id="modal" hidden><div class="panel" role="dialog" aria-modal="true" aria-live="polite" aria-labelledby="modal-title"><div class="inner" id="modalInner"></div></div></div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script>
+(function(){
+'use strict';
+const state={keys:[false,false,false],seconds:180,started:false,timer:null,deadline:0,win:false,active:null,desk:[],books:new Set(),matches:['','',''],selectedTask:null};
+const $=id=>document.getElementById(id);
+const names=['提示詞','教師把關','AI 任務分類'];
+const tasks=['教師桌抽屜','學生作業簿','教室電腦'];
+const hints=['提示詞先填對象，接著設定學習任務，最後指定想要的輸出。','找出兩處需要教師修正的內容：不必要的個資以及貼標籤的評語。','想想三項任務最後會用在教學之前、評量時，還是與家長溝通。'];
+const choices0=[
+{id:'target',label:'四年級學生',tag:'對象'},
+{id:'answers',label:'直接把所有答案告訴學生',tag:'干擾紙條'},
+{id:'goal',label:'練習分辨主旨與細節',tag:'學習目標'},
+{id:'format',label:'設計 3 題、附答案與解析',tag:'輸出格式'},
+{id:'vague',label:'隨便給我一些好玩的內容',tag:'干擾紙條'}];
+const choices1=[
+{id:'specific',label:'你有找出文章中的兩個重要線索。',tag:'具體指出表現'},
+{id:'private',label:'把學生全名與個人聯絡資料交給 AI 分析。',tag:'資料處理'},
+{id:'label',label:'你太懶了，以後應該認真一點。',tag:'評語草稿'},
+{id:'next',label:'下次試著在每段圈出關鍵詞，再選主旨。',tag:'具體下一步'}];
+const matches=[
+{q:'設計下一堂課的 5 分鐘暖身活動',a:'備課'},
+{q:'根據常見錯誤整理補救練習題',a:'評量'},
+{q:'寫一段清楚、友善的美勞用品提醒',a:'親師溝通'}];
+let priorFocus=null;
+function renderTime(){
+ const sec=state.seconds;$('clock').textContent=(Math.floor(sec/60)+'').padStart(2,'0')+':'+(sec%60+'').padStart(2,'0');
+ $('timer').classList.toggle('low',sec<=30);
+ if(sec===0)$('clock').textContent='加時';
+}
+function tick(){
+ if(!state.started||state.win)return;
+ state.seconds=Math.max(0,Math.ceil((state.deadline-Date.now())/1000));
+ renderTime();
+ if(state.seconds===0){clearInterval(state.timer);state.timer=null;$('journal-text').textContent='時間到！不用擔心，進入自由探索模式，照樣可以通關。';}
+}
+function start(){
+ state.started=true;state.win=false;state.seconds=180;state.deadline=Date.now()+180000;
+ $('intro').hidden=true;renderTime();
+ clearInterval(state.timer);state.timer=setInterval(tick,250);$('spot0').focus();
+}
+function reset(){
+ clearInterval(state.timer);state.timer=null;state.keys=[false,false,false];state.seconds=180;state.started=false;state.win=false;state.active=null;state.desk=[];state.books.clear();state.matches=['','',''];state.selectedTask=null;
+ $('stage').classList.remove('open','inspect-0','inspect-1','inspect-2');$('journal-text').textContent='教室裡藏著三道教學謎題。從你最感興趣的線索開始。';$('door').innerHTML='<span>🔒</span>出入口';$('modal').hidden=true;$('intro').hidden=false;$('confetti').innerHTML='';renderTime();update();$('start').focus();
+}
+function update(){
+ const k=state.keys.filter(Boolean).length;
+ $('count').textContent=k+'/3';
+ for(let i=0;i<3;i++){
+  $('k'+i).classList.toggle('done',state.keys[i]);$('boardKey'+i).classList.toggle('earned',state.keys[i]);$('spot'+i).classList.toggle('done',state.keys[i]);$('task'+i).classList.toggle('solved',state.keys[i]);
+  $('spot'+i).firstElementChild.textContent=state.keys[i]?'✓':('0'+(i+1));
+  $('task'+i).firstElementChild.textContent=state.keys[i]?'✓':['Ⅰ','Ⅱ','Ⅲ'][i];
+ }
+ $('door').classList.toggle('ready',k===3);
+ if(k===3&&!state.win){$('door').innerHTML='<span>🔑</span>打開門';$('journal-text').textContent='三把鑰匙全都找到了！點擊教室右邊的門，逃脫成功。'}
+}
+function openPanel(html,focus=true){
+ if($('modal').hidden)priorFocus=document.activeElement;$('modalInner').innerHTML=html;$('modal').hidden=false;
+ if(focus){let first=$('modalInner').querySelector('button,select,a');if(first)first.focus();}
+}
+function closePanel(){ $('modal').hidden=true;state.active=null;if(priorFocus&&priorFocus.isConnected)priorFocus.focus();else $('spot0').focus(); }
+function base(i,title,sub,body){
+ return '<button class="close" aria-label="關閉並返回教室" id="close">×</button><div class="clue-tag">線索 0'+(i+1)+' / 03 · '+tasks[i]+'</div><h2 id="modal-title">'+title+'</h2><p class="sub">'+sub+'</p>'+body;
+}
+function commonHandlers(i){
+ $('close').onclick=closePanel;
+ const hint=$('showhint');if(hint)hint.onclick=()=>{ $('feedback').textContent=hints[i];$('feedback').style.color='#718565';};
+}
+function openTask(i){
+ if(!state.started||state.win)return;
+ state.active=i;
+ if(state.keys[i]){showSuccess(i,true);return;}
+ $('stage').classList.add('inspect-'+i);setTimeout(()=>{if(state.active!==i)return;switch(i){case 0:renderDesk();break;case 1:renderBook();break;case 2:renderMatch();break;}$('stage').classList.remove('inspect-'+i);},360);
+}
+function renderDesk(){
+ const labels=['對象','學習目標','指定輸出'];
+ const picked=state.desk.map(id=>choices0.find(x=>x.id===id));
+ const html=base(0,'遺失的提示詞','桌上有五張紙條。依照「對象 → 目標 → 輸出」的順序，選出正確的三張並組成完整提示詞。',
+ '<div class="workarea"><div class="slots">'+labels.map((label,i)=>'<div class="slot '+(picked[i]?'filled':'')+'">'+(picked[i]?'<button type="button" data-remove="'+i+'" aria-label="移除 '+picked[i].label+'">'+picked[i].label+' ×</button>':label)+'</div>').join('')+'</div></div><div class="choices two">'+choices0.map(c=>'<button class="choice '+(state.desk.includes(c.id)?'selected':'')+'" data-paper="'+c.id+'" aria-pressed="'+state.desk.includes(c.id)+'" '+(state.desk.includes(c.id)?'disabled':'')+'>'+c.label+'</button>').join('')+'</div><div class="feedback" id="feedback" role="status"></div><div class="actions"><button class="link" id="showhint">提示</button><button class="primary" id="submit">拼好，試著打開抽屜</button></div>');
+ openPanel(html,false);commonHandlers(0);
+ $('modalInner').querySelectorAll('[data-paper]').forEach(b=>b.onclick=()=>{if(state.desk.length>=3){$('feedback').textContent='三個位置已放滿，先點上方紙條移除。';return;}state.desk.push(b.dataset.paper);renderDesk();});
+ $('modalInner').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{state.desk.splice(Number(b.dataset.remove),1);renderDesk()});
+ $('submit').onclick=()=>{const a=state.desk.join(',');if(a==='target,goal,format'){complete(0)}else{$('feedback').textContent=state.desk.length<3?'還有空格，請選滿三張紙條。':'順序或內容不太對，試著移除不必要的紙條。';}};
+}
+function renderBook(){
+ const html=base(1,'被圈起的作業','這是 AI 幫老師產生的四句草稿。請點選兩句需要修正的內容。',
+ '<div class="paper-comment"><b>作業批改小記</b><br>老師想讓回饋能真正幫助學生進步，請替她把關。</div><div class="choices">'+choices1.map(c=>'<button class="choice '+(state.books.has(c.id)?'selected':'')+'" data-comment="'+c.id+'" aria-pressed="'+state.books.has(c.id)+'">'+c.label+'<small class="tag">'+c.tag+'</small></button>').join('')+'</div><div class="feedback" id="feedback" role="status"></div><div class="actions"><button class="link" id="showhint">提示</button><button class="primary" id="submit">標記需要修正的地方</button></div>');
+ openPanel(html,false);commonHandlers(1);
+ $('modalInner').querySelectorAll('[data-comment]').forEach(b=>b.onclick=()=>{const id=b.dataset.comment;if(state.books.has(id))state.books.delete(id);else if(state.books.size<2)state.books.add(id);else{$('feedback').textContent='最多選兩句；點已選項目可以取消。';return;}renderBook();});
+ $('submit').onclick=()=>{if(state.books.size===2&&state.books.has('private')&&state.books.has('label'))complete(1);else $('feedback').textContent='再看一次：哪兩句不該直接交給 AI 或使用在學生評語？';};
+}
+function renderMatch(){
+ const categories=['備課','評量','親師溝通'];
+ const html=base(2,'混亂的電腦桌面','先選擇一張任務卡，再點下方適合的分類盒。電腦版也能直接把卡片拖到分類盒。',
+ '<div class="workarea">'+matches.map((m,i)=>'<button draggable="true" class="match-card '+(state.selectedTask===i?'picked ':'')+(state.matches[i]?'assigned':'')+'" data-card="'+i+'" aria-pressed="'+(state.selectedTask===i)+'">'+(state.matches[i]?'✓ '+state.matches[i]+'｜':'')+m.q+'</button>').join('')+'<div class="match-bins">'+categories.map(c=>{const assigned=state.matches.indexOf(c);return '<button type="button" class="bin '+(state.selectedTask!==null?'ready ':'')+(assigned>=0?'filled':'')+'" data-bin="'+c+'"><b>'+c+'</b><small>'+(assigned>=0?matches[assigned].q:'放入任務卡')+'</small></button>'}).join('')+'</div></div><div class="feedback" id="feedback" role="status"></div><div class="actions"><button class="link" id="showhint">提示</button><button class="primary" id="submit">儲存任務分類</button></div>');
+ openPanel(html,false);commonHandlers(2);
+ function assign(i,c){if(!Number.isInteger(i)||i<0||i>=matches.length)return;const before=state.matches.indexOf(c);if(before!==-1)state.matches[before]='';state.matches[i]=c;state.selectedTask=null;renderMatch();}
+ $('modalInner').querySelectorAll('[data-card]').forEach(s=>{s.onclick=()=>{state.selectedTask=Number(s.dataset.card);renderMatch();};s.ondragstart=e=>{e.dataTransfer.setData('text/plain',s.dataset.card);e.dataTransfer.effectAllowed='move';};});
+ $('modalInner').querySelectorAll('[data-bin]').forEach(b=>{b.onclick=()=>{if(state.selectedTask===null){$('feedback').textContent='先點選一張待辦卡片。';return;}assign(state.selectedTask,b.dataset.bin);};b.ondragover=e=>{e.preventDefault();e.dataTransfer.dropEffect='move';};b.ondrop=e=>{e.preventDefault();const raw=e.dataTransfer.getData('text/plain');if(/^\d+$/.test(raw))assign(Number(raw),b.dataset.bin);};});
+ $('submit').onclick=()=>{if(matches.every((m,i)=>state.matches[i]===m.a))complete(2);else $('feedback').textContent='有分類不太合適，再想想任務的使用時機。';};
+}
+const successCopy=[
+ ['第一把鑰匙：清楚的提示詞','你已學會把教學需求分成對象、學習目標及指定輸出。','「請為四年級學生設計 3 題分辨主旨與細節的練習，附答案與解析。」','備課／提示詞產生器'],
+ ['第二把鑰匙：教師的判斷力','AI 不是最後的評分者。教師應刪除不必要個資、避免貼標籤，再確認內容是否具體、正確及可行。','可以改寫為：「已找出部分重要訊息，下次試著圈出段落關鍵詞，再回頭選主旨。」','評量／期末評語／AI 使用守則'],
+ ['第三把鑰匙：恰當的 AI 用法','把需求分清楚，才更容易找到適合的任務和提示詞。','備課：暖身活動；評量：補救練習；親師溝通：用品提醒。','備課／評量／親師溝通']
+];
+function complete(i){if(state.keys[i])return;state.keys[i]=true;update();showSuccess(i,false)}
+function showSuccess(i,already){
+ const c=successCopy[i];state.active=i;
+ openPanel('<div class="success"><button class="close" aria-label="返回教室" id="close">×</button><div class="bigkey"><svg><use href="#key"/></svg></div><div class="eyebrow">'+(already?'已取得鑰匙':'MISSION COMPLETE')+'</div><h2 id="modal-title">'+c[0]+'</h2><p class="sub">'+c[1]+'</p><div class="note">'+c[2]+'</div><p class="muted" style="font-size:13px">網站對應：'+c[3]+'</p><button class="primary" id="back" style="margin-top:16px">'+(state.keys.every(Boolean)?'返回教室，打開門':'繼續尋找下一個線索')+' →</button></div>');
+ $('close').onclick=closePanel;$('back').onclick=closePanel;
+}
+function hint(){
+ if(!state.started)return;const k=state.keys.findIndex(x=>!x);
+ openPanel('<button class="close" id="close" aria-label="關閉">×</button><div class="eyebrow">A LITTLE HINT</div><h2 id="modal-title">老師的小提示</h2><p class="sub">'+(k===-1?'三把鑰匙已經齊全，去試試教室右邊的門。':tasks[k]+'藏著下一把鑰匙。'+hints[k])+'</p><button class="primary" id="got">我知道了</button>');
+ $('close').onclick=closePanel;$('got').onclick=closePanel;
+}
+function openDoor(){
+ if(!state.started||state.win)return;
+ if(!state.keys.every(Boolean)){
+  openPanel('<button class="close" id="close" aria-label="關閉">×</button><div class="eyebrow">LOCKED</div><h2 id="modal-title">還有鑰匙沒找到</h2><p class="sub">鎖上還有 '+(3-state.keys.filter(Boolean).length)+' 個凹槽。找到全部三把鑰匙就可以打開教室門。</p><button class="primary" id="got">繼續探索</button>');
+  $('close').onclick=closePanel;$('got').onclick=closePanel;return;
+ }
+ state.win=true;try{sessionStorage.setItem("teacher-airy-escape-v1","1")}catch{}clearInterval(state.timer);state.timer=null;$('stage').classList.add('open');$('door').innerHTML='<span>✓</span>門已開啟';$('journal-text').textContent='逃脫成功！恭喜老師找到所有的教學小幫手。';
+ const use=Math.max(0,Math.ceil((Date.now()-(state.deadline-180000))/1000));const elapsed=Math.floor(use/60)+' 分 '+(use%60)+' 秒';
+ setTimeout(()=>{openPanel('<div class="success"><div class="bigkey"><svg><use href="#key"/></svg></div><div class="eyebrow">CLASSROOM UNLOCKED</div><h2 id="modal-title">下課鐘，終於響了！</h2><div class="stamp">逃脫成功</div><div class="eyebrow">通關紀念卡 · 3 KEYS COLLECTED</div><p class="sub">找到 3/3 把鑰匙 · 用時 '+elapsed+'。你不是只完成了一場遊戲，也找到了三種 AI 教學能力。</p><div class="note">✓ 說清楚需求：對象、目標、輸出<br>✓ 保留教師判斷：個資保護、具體回饋<br>✓ 選對應用分類：備課、評量、親師溝通</div><a class="primary" id="siteLink" href="airy-preview.html#escape-room">返回教學手帳 →</a><p class="muted" style="font-size:12px;margin-top:10px">你的通關紀念卡已蓋上印章，返回網站不必再做心理測驗。</p><button class="link" id="again" style="margin-top:15px;background:none;text-decoration:underline">再玩一次</button></div>');$('again').onclick=reset;for(let i=0;i<28;i++){let el=document.createElement('i');el.style.left=Math.random()*100+'%';el.style.background=['#c4b27b','#96b58f','#c88d86','#e8dcb4'][i%4];el.style.animationDelay=(Math.random()*.5)+'s';$('confetti').appendChild(el)}setTimeout(()=>$('confetti').innerHTML='',2500)},950);
+}
+$('start').onclick=start;$('restart').onclick=reset;$('door').onclick=openDoor;$('hintBtn').onclick=hint;
+document.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>openTask(Number(b.dataset.task)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden&&!state.win)closePanel()});
+renderTime();update();
+})();
+</script>
+</body>
+</html>
