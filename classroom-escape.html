@@ -114,14 +114,14 @@
 <button id="hintBtn" class="softbtn" type="button">💡 需要一點提示</button>
 </aside>
 </div>
-<footer class="foot"><a href="airy-preview.html?v=20261229-2#escape-room" class="escape-back">← 返回教學手帳</a><span>空堂小幫手｜三分鐘教室逃脫</span><button id="restart" type="button">重新開始</button></footer>
+<footer class="foot"><a href="airy-preview.html?v=20261230#escape-room" class="escape-back">← 返回教學手帳</a><span>空堂小幫手｜三分鐘教室逃脫</span><button id="restart" type="button">重新開始</button></footer>
 </main>
 
 <div class="overlay" id="intro"><div class="panel intro" role="dialog" aria-modal="true" aria-labelledby="intro-title"><div class="inner">
 <div class="artmark"><svg viewBox="0 0 70 70" aria-hidden="true"><path d="M18 60V14q17-4 34 0v46z" fill="#d5b98c" stroke="#89967c" stroke-width="2"/><path d="M22 18h26v29H22z" fill="#e9ebd2" stroke="#90a28b" stroke-width="2"/><path d="M35 18v29M22 33h26M18 60h34" stroke="#a8a98b" stroke-width="2"/><circle cx="44" cy="52" r="3" fill="#9b8055"/><path d="M9 60h54" stroke="#89967c" stroke-width="2"/><path d="M9 48q-7-15 7-18" fill="none" stroke="#91a985" stroke-width="2"/></svg></div>
 <div class="eyebrow">空堂小幫手 · EXTRA MISSION</div><h2 id="intro-title">三分鐘教室逃脫</h2><p class="copy">下課鐘沒有響。門口的鎖上有三道凹槽，而教室裡的物件似乎藏著線索。老師，準備好解開它們了嗎？</p>
 <div class="rules"><div class="rule"><strong>尋找線索</strong>點擊三個教室物件</div><div class="rule"><strong>解開謎題</strong>拼提示詞、找問題、配對</div><div class="rule"><strong>打開教室門</strong>集齊三把鑰匙</div></div>
-<button class="primary" id="start">開始探索 <span>→</span></button><p class="small" style="margin-top:12px">計時只是挑戰，超時也可以繼續。</p><p><a class="escape-back" href="airy-preview.html?v=20261229-2#escape-room">← 返回教學手帳</a></p>
+<button class="primary" id="start">開始探索 <span>→</span></button><p class="small" style="margin-top:12px">計時只是挑戰，超時也可以繼續。</p><p><a class="escape-back" href="airy-preview.html?v=20261230#escape-room">← 返回教學手帳</a></p>
 </div></div></div>
 <div class="overlay" id="modal" hidden><div class="panel" role="dialog" aria-modal="true" aria-live="polite" aria-labelledby="modal-title"><div class="inner" id="modalInner"></div></div></div>
 <div class="confetti" id="confetti" aria-hidden="true"></div>
@@ -250,7 +250,7 @@ function openDoor(){
  }
  state.win=true;try{sessionStorage.setItem("teacher-airy-escape-v1","1")}catch{}clearInterval(state.timer);state.timer=null;$('stage').classList.add('open');$('door').innerHTML='<span>✓</span>門已開啟';$('journal-text').textContent='逃脫成功！恭喜老師找到所有的教學小幫手。';
  const use=Math.max(0,Math.ceil((Date.now()-(state.deadline-180000))/1000));const elapsed=Math.floor(use/60)+' 分 '+(use%60)+' 秒';
- setTimeout(()=>{openPanel('<div class="success"><div class="bigkey"><svg><use href="#key"/></svg></div><div class="eyebrow">CLASSROOM UNLOCKED</div><h2 id="modal-title">下課鐘，終於響了！</h2><div class="stamp">逃脫成功</div><div class="eyebrow">通關紀念卡 · 3 KEYS COLLECTED</div><p class="sub">找到 3/3 把鑰匙 · 用時 '+elapsed+'。你不是只完成了一場遊戲，也找到了三種 AI 教學能力。</p><div class="note">✓ 說清楚需求：對象、目標、輸出<br>✓ 保留教師判斷：個資保護、具體回饋<br>✓ 選對應用分類：備課、評量、親師溝通</div><a class="primary" id="siteLink" href="airy-preview.html?v=20261229-2#escape-room">返回教學手帳 →</a><p class="muted" style="font-size:12px;margin-top:10px">你的通關紀念卡已蓋上印章，返回網站不必再做心理測驗。</p><button class="link" id="again" style="margin-top:15px;background:none;text-decoration:underline">再玩一次</button></div>');$('again').onclick=reset;for(let i=0;i<28;i++){let el=document.createElement('i');el.style.left=Math.random()*100+'%';el.style.background=['#c4b27b','#96b58f','#c88d86','#e8dcb4'][i%4];el.style.animationDelay=(Math.random()*.5)+'s';$('confetti').appendChild(el)}setTimeout(()=>$('confetti').innerHTML='',2500)},950);
+ setTimeout(()=>{openPanel('<div class="success"><div class="bigkey"><svg><use href="#key"/></svg></div><div class="eyebrow">CLASSROOM UNLOCKED</div><h2 id="modal-title">下課鐘，終於響了！</h2><div class="stamp">逃脫成功</div><div class="eyebrow">通關紀念卡 · 3 KEYS COLLECTED</div><p class="sub">找到 3/3 把鑰匙 · 用時 '+elapsed+'。你不是只完成了一場遊戲，也找到了三種 AI 教學能力。</p><div class="note">✓ 說清楚需求：對象、目標、輸出<br>✓ 保留教師判斷：個資保護、具體回饋<br>✓ 選對應用分類：備課、評量、親師溝通</div><a class="primary" id="siteLink" href="airy-preview.html?v=20261230#escape-room">返回教學手帳 →</a><p class="muted" style="font-size:12px;margin-top:10px">你的通關紀念卡已蓋上印章，隨時可以返回網站繼續使用。</p><button class="link" id="again" style="margin-top:15px;background:none;text-decoration:underline">再玩一次</button></div>');$('again').onclick=reset;for(let i=0;i<28;i++){let el=document.createElement('i');el.style.left=Math.random()*100+'%';el.style.background=['#c4b27b','#96b58f','#c88d86','#e8dcb4'][i%4];el.style.animationDelay=(Math.random()*.5)+'s';$('confetti').appendChild(el)}setTimeout(()=>$('confetti').innerHTML='',2500)},950);
 }
 $('start').onclick=start;$('restart').onclick=reset;$('door').onclick=openDoor;$('hintBtn').onclick=hint;
 document.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>openTask(Number(b.dataset.task)));
